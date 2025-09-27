@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Institutions Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for better typography and overall look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Softer light blue/gray background */
+        }
+        
+        /* 1. Subtle lift effect on filter controls */
+        .filter-group input, .filter-group select {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .filter-group input:focus, .filter-group select:focus {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* 2. Card Entrance Animation (Fade-in-up) */
+        .card-enter-active {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 3. Header Gradient Text Animation */
+        .animated-header {
+            background-image: linear-gradient(90deg, #4f46e5, #0ea5e9, #4f46e5); /* Indigo to Sky-blue */
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <header class="text-center mb-10 pt-4">
+        <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tighter animated-header">
+            Academic Institutions Directory
+        </h1>
+        <p class="mt-4 text-xl text-gray-600 font-light">
+            Search, filter, and compare the universities and colleges with dynamic sorting.
+        </p>
+    </header>
+
+    <div id="controls" class="bg-white p-6 rounded-2xl shadow-2xl mb-8 flex flex-col md:flex-row gap-6 flex-wrap justify-between items-center border-t-4 border-indigo-500">
+        
+        <div class="filter-group w-full md:w-auto flex-grow">
+            <label for="search" class="sr-only">Search Institution</label>
+            <div class="relative">
+                <input type="search" id="search" placeholder="Search by name, location, or focus..." class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl shadow-inner focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 text-base transition-all duration-300 hover:border-indigo-300">
+                <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400"></i>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full md:w-auto">
+            <div class="filter-group">
+                <label for="type-filter" class="block text-xs font-semibold uppercase text-gray-500 mb-1">Type</label>
+                <select id="type-filter" class="w-full py-2.5 px-3 border border-gray-200 bg-white rounded-xl shadow-inner focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 appearance-none cursor-pointer">
+                    <option value="">All Types</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="division-filter" class="block text-xs font-semibold uppercase text-gray-500 mb-1">Division</label>
+                <select id="division-filter" class="w-full py-2.5 px-3 border border-gray-200 bg-white rounded-xl shadow-inner focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 appearance-none cursor-pointer">
+                    <option value="">All Divisions</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="grade-filter" class="block text-xs font-semibold uppercase text-gray-500 mb-1">NAAC</label>
+                <select id="grade-filter" class="w-full py-2.5 px-3 border border-gray-200 bg-white rounded-xl shadow-inner focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 appearance-none cursor-pointer">
+                    <option value="">All Grades</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="focus-filter" class="block text-xs font-semibold uppercase text-gray-500 mb-1">Focus</label>
+                <select id="focus-filter" class="w-full py-2.5 px-3 border border-gray-200 bg-white rounded-xl shadow-inner focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 appearance-none cursor-pointer">
+                    <option value="">All Focus Areas</option>
+                </select>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="flex flex-wrap gap-3 mb-8 justify-center">
+        <span class="text-base font-semibold text-gray-700 self-center mr-2">Sort by:</span>
+        <button data-sort-column="Established Year" class="sort-btn text-sm font-medium px-4 py-2 rounded-full transition duration-200 ease-in-out transform hover:scale-105 active:scale-95">
+            Year Established
+        </button>
+        <button data-sort-column="NAAC Grade" class="sort-btn text-sm font-medium px-4 py-2 rounded-full transition duration-200 ease-in-out transform hover:scale-105 active:scale-95">
+            NAAC Grade
+        </button>
+        <button data-sort-column="NIRF Rank 2025 (University/Overall)" class="sort-btn text-sm font-medium px-4 py-2 rounded-full transition duration-200 ease-in-out transform hover:scale-105 active:scale-95">
+            NIRF Rank
+        </button>
+    </div>
+
+    <div id="results-info" class="text-center text-lg text-indigo-700 mb-6 font-semibold animate-pulse-once"></div>
+
+    <div id="college-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, db, auth;
+
+        if (Object.keys(firebaseConfig).length > 0) {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            
+            // Sign in with custom token or anonymously
+            async function authenticate() {
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                        console.log("Firebase signed in with custom token.");
+                    } else {
+                        await signInAnonymously(auth);
+                        console.log("Firebase signed in anonymously.");
+                    }
+                } catch (error) {
+                    console.error("Firebase authentication failed:", error);
+                }
+            }
+            authenticate();
+        } else {
+            console.log("Firebase is not initialized (config is empty).");
+        }
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    
+    <script>
+        // --- COMPLETE COLLEGE DATA (90 records extracted from Book1_Filled_Details.csv) ---
+        const collegeData = [
+            { "Institution Name": "University of Jammu", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "UG, PG, Doctoral programs", "Established Year": "1969.0", "NAAC Grade": "A++", "NIRF Rank 2025 (University/Overall)": "51st (University)", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "Shri Mata Vaishno Devi University (SMVDU)", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Katra", "Key Programs/Focus": "Engineering, Management, Sciences", "Established Year": "2004.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "23rd (Architecture)", "Focus Area Tag": "Technical/Engineering" },
+            { "Institution Name": "Baba Ghulam Shah Badshah University", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "Various disciplines", "Established Year": "2002.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "Central University of Jammu", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Samba", "Key Programs/Focus": "Diverse academic programs", "Established Year": "2011.0", "NAAC Grade": "B++", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "Islamic University of Science and Technology (IUST)", "Division": "Kashmir", "Type": "University", "Location (City/Area)": "Awantipora", "Key Programs/Focus": "Science, Technology, Humanities", "Established Year": "2005.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "151-200 (Overall)", "Focus Area Tag": "Science/Technology" },
+            { "Institution Name": "SKUAST-Jammu", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Chatha", "Key Programs/Focus": "Agricultural Education and Research", "Established Year": "1999.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "23rd (Agriculture)", "Focus Area Tag": "Agriculture/Science" },
+            { "Institution Name": "The Business School, University of Jammu", "Division": "Jammu", "Type": "University", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Management programs", "Established Year": "N/A", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "N/A" },
+            { "Institution Name": "University of Kashmir", "Division": "Kashmir", "Type": "University", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Broad spectrum of academic programs", "Established Year": "1969.0", "NAAC Grade": "A++", "NIRF Rank 2025 (University/Overall)": "34th (University)", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "SKUAST-Kashmir", "Division": "Kashmir", "Type": "University", "Location (City/Area)": "Shalimar", "Key Programs/Focus": "Agricultural Sciences", "Established Year": "1982.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "7th (Agriculture & Allied)", "Focus Area Tag": "Agriculture/Science" },
+            { "Institution Name": "National Institute of Technology (NIT) Srinagar", "Division": "Kashmir", "Type": "Inst. of National Importance", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Engineering/Technical", "Established Year": "1960.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "73rd (Engineering)", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "Indian Institute of Technology (IIT) Jammu", "Division": "Jammu", "Type": "Inst. of National Importance", "Location (City/Area)": "Jagti", "Key Programs/Focus": "Engineering/Technical", "Established Year": "2016.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "68th (Engineering)", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "Indian Institute of Management (IIM) Jammu", "Division": "Jammu", "Type": "Inst. of National Importance", "Location (City/Area)": "Jagti", "Key Programs/Focus": "Management", "Established Year": "2016.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "27th (Management)", "Focus Area Tag": "Management" },
+            { "Institution Name": "AIIMS Jammu", "Division": "Jammu", "Type": "Medical College", "Location (City/Area)": "Samba", "Key Programs/Focus": "Medical Sciences", "Established Year": "2020.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "GMC Jammu (Govt. Medical College)", "Division": "Jammu", "Type": "Medical College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Medical Sciences", "Established Year": "1959.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "GMC Srinagar (Govt. Medical College)", "Division": "Kashmir", "Type": "Medical College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Medical Sciences", "Established Year": "1959.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "ASCOMS (Acharya Shri Chander College of Medical Sciences)", "Division": "Jammu", "Type": "Medical College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Medical Sciences", "Established Year": "1996.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "IMS (Institute of Medical Sciences) Srinagar", "Division": "Kashmir", "Type": "Medical College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Medical Sciences", "Established Year": "N/A", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "GDC Jammu (Govt. Dental College)", "Division": "Jammu", "Type": "Dental College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Dental Sciences", "Established Year": "1983.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "GDC Srinagar (Govt. Dental College)", "Division": "Kashmir", "Type": "Dental College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Dental Sciences", "Established Year": "1989.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Medical" },
+            { "Institution Name": "MIET (Model Institute of Engineering & Technology)", "Division": "Jammu", "Type": "Private Engineering College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Engineering", "Established Year": "1999.0", "NAAC Grade": "A+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "YCET (Yogananda College of Engineering & Technology)", "Division": "Jammu", "Type": "Private Engineering College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Engineering", "Established Year": "2007.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "IECS (Institute of Engineering & Computer Science)", "Division": "Jammu", "Type": "Private Engineering College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Engineering", "Established Year": "2001.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "SSB (Shri Shirdi Sai College of Engineering & Technology)", "Division": "Jammu", "Type": "Private Engineering College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Engineering", "Established Year": "2007.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "GCE (Govt. College of Engineering & Technology) Jammu", "Division": "Jammu", "Type": "Govt. Engineering College", "Location (City/Area)": "Chak Bhalwal", "Key Programs/Focus": "Engineering", "Established Year": "1994.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "GCE (Govt. College of Engineering & Technology) Safapora", "Division": "Kashmir", "Type": "Govt. Engineering College", "Location (City/Area)": "Safapora", "Key Programs/Focus": "Engineering", "Established Year": "2013.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "GCET (Govt. College of Engineering & Technology) Awantipora", "Division": "Kashmir", "Type": "Govt. Engineering College", "Location (City/Area)": "Awantipora", "Key Programs/Focus": "Engineering", "Established Year": "2017.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "SP College Srinagar", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "General Sciences, Arts", "Established Year": "1905.0", "NAAC Grade": "A+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "Amar Singh College Srinagar", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "General Sciences, Arts", "Established Year": "1913.0", "NAAC Grade": "A+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "Women's College M.A. Road Srinagar", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "General Sciences, Arts", "Established Year": "1950.0", "NAAC Grade": "A++", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "Islamia College of Science and Commerce", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "Science, Commerce", "Established Year": "1960.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Science/Commerce" },
+            { "Institution Name": "GDC Baramulla", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Baramulla", "Key Programs/Focus": "General", "Established Year": "1953.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Anantnag", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "1950.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bemina", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Srinagar", "Key Programs/Focus": "General", "Established Year": "1998.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Rajouri", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "1971.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Poonch", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Poonch", "Key Programs/Focus": "General", "Established Year": "1971.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kathua", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "1962.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Paloura", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Samba", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Samba", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Udhampur", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "1960.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kulgam", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kulgam", "Key Programs/Focus": "General", "Established Year": "1988.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pulwama", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Pulwama", "Key Programs/Focus": "General", "Established Year": "1988.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GCW Gandhi Nagar Jammu", "Division": "Jammu", "Type": "Govt. College (Women)", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "1969.0", "NAAC Grade": "A+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "GCW Parade Jammu", "Division": "Jammu", "Type": "Govt. College (Women)", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "1953.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General/Arts/Science" },
+            { "Institution Name": "GGM Science College Jammu", "Division": "Jammu", "Type": "Govt. College (Science)", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Science", "Established Year": "1905.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Science" },
+            { "Institution Name": "Govt. Degree College for Commerce, Jammu", "Division": "Jammu", "Type": "Govt. College (Commerce)", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Commerce", "Established Year": "1956.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Commerce" },
+            { "Institution Name": "GCET Jammu (Govt. College of Engineering & Technology)", "Division": "Jammu", "Type": "Govt. Engineering College", "Location (City/Area)": "Chak Bhalwal", "Key Programs/Focus": "Engineering", "Established Year": "1994.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Engineering/Technical" },
+            { "Institution Name": "B.Ed College of Education, Jammu", "Division": "Jammu", "Type": "Private College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Education", "Established Year": "N/A", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Education" },
+            { "Institution Name": "Shivalik College of Education, Jammu", "Division": "Jammu", "Type": "Private College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "Education", "Established Year": "N/A", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "Education" },
+            { "Institution Name": "GDC Ramban", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Ramban", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Reasi", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Reasi", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Doda", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Doda", "Key Programs/Focus": "General", "Established Year": "1983.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kishtwar", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kishtwar", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bhaderwah", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Bhaderwah", "Key Programs/Focus": "General", "Established Year": "1955.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Thanna Mandi", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Mendhar", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Poonch", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Hiranagar", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Basohli", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "1994.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC R.S. Pura", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Akhnoor", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "1987.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Nagrota", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Surankote", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Poonch", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Jindrah", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Ramnagar", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Chanani", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kunjwani", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2012.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC RS Pura", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Gool", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Ramban", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Banihal", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Ramban", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Arnas", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Reasi", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pouni", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Reasi", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kilhotran", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Doda", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Marwah", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kishtwar", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Nagseni", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kishtwar", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Chatroo", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kishtwar", "Key Programs/Focus": "General", "Established Year": "2019.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Mahanpur", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "2012.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bani", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Billawar", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Kathua", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Chenani", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Majalta", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Neeli Nallah", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Udhampur", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Vijaypur", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Samba", "Key Programs/Focus": "General", "Established Year": "2011.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Ramgarh", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Samba", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Sunderbani", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Nowshera", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "1983.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Darhal", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Budhal", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Rajouri", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Mandi", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Poonch", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Loran", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Poonch", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Khour", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Marh", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Sidhra", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bishnah", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC RS Pura (old)", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pallanwala", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Jammu city", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Purmandal", "Division": "Jammu", "Type": "Govt. College", "Location (City/Area)": "Samba", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Women Pulwama", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Pulwama", "Key Programs/Focus": "General", "Established Year": "2019.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Women Sopore", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Sopore", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Women Baramulla", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Baramulla", "Key Programs/Focus": "General", "Established Year": "1997.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Shopian", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Shopian", "Key Programs/Focus": "General", "Established Year": "1988.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bandipora", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Bandipora", "Key Programs/Focus": "General", "Established Year": "1988.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kangan", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Ganderbal", "Key Programs/Focus": "General", "Established Year": "2007.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pattan", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Baramulla", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Beerwah", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Budgam", "Key Programs/Focus": "General", "Established Year": "2007.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Aishmuqam", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Tral", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Pulwama", "Key Programs/Focus": "General", "Established Year": "2005.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Handwara", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kupwara", "Key Programs/Focus": "General", "Established Year": "1988.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Sogam", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kupwara", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Vilgam", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kupwara", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Hajin", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Bandipora", "Key Programs/Focus": "General", "Established Year": "2011.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Tulail", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Bandipora", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Ganderbal", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Ganderbal", "Key Programs/Focus": "General", "Established Year": "1991.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pherozepora", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Baramulla", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Boniyar", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Baramulla", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Gund", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Ganderbal", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Magam", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Budgam", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Chadoora", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Budgam", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Charar-i-Sharief", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Budgam", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Dooru", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "2007.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Kokernag", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "2007.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Bijbehara", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "2006.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Uttersoo", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Women Anantnag", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Anantnag", "Key Programs/Focus": "General", "Established Year": "1979.0", "NAAC Grade": "A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Pampore", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Pulwama", "Key Programs/Focus": "General", "Established Year": "2013.0", "NAAC Grade": "B", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Women Shopian", "Division": "Kashmir", "Type": "Govt. College (Women)", "Location (City/Area)": "Shopian", "Key Programs/Focus": "General", "Established Year": "2019.0", "NAAC Grade": "N/A", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Zainapora", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Shopian", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Tangdar", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kupwara", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Langate", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kupwara", "Key Programs/Focus": "General", "Established Year": "2008.0", "NAAC Grade": "B+", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" },
+            { "Institution Name": "GDC Warwan", "Division": "Kashmir", "Type": "Govt. College", "Location (City/Area)": "Kishtwar", "Key Programs/Focus": "General", "Established Year": "2017.0", "NAAC Grade": "C", "NIRF Rank 2025 (University/Overall)": "N/A", "Focus Area Tag": "General" }
+        ];
+        
+        // --- Global State ---
+        let currentSortColumn = 'Established Year';
+        let isAscending = true; 
+        
+        // Helper to safely get unique values for filters
+        function getUniqueValues(data, key) {
+            const values = data.map(item => item[key]).filter(v => v && v.trim() !== 'N/A' && v.trim() !== '');
+            return [...new Set(values)].sort();
+        }
+
+        // 1. Populate Filter Dropdowns
+        function populateFilters(data) {
+            const keys = {
+                'type-filter': 'Type',
+                'division-filter': 'Division',
+                'grade-filter': 'NAAC Grade',
+                'focus-filter': 'Focus Area Tag' 
+            };
+
+            for (const [id, key] of Object.entries(keys)) {
+                const select = document.getElementById(id);
+                if (!select) continue;
+                
+                // Clear existing options, keeping the default 'All'
+                select.querySelectorAll('option:not([value=""])').forEach(option => option.remove());
+
+                // Populate with unique, sorted values
+                getUniqueValues(data, key).forEach(value => {
+                    const option = document.createElement('option');
+                    option.value = value;
+                    option.textContent = value;
+                    select.appendChild(option);
+                });
+            }
+            // Trigger icon replacement after DOM manipulation
+            lucide.createIcons(); 
+        }
+
+        // 2. Data Transformation/Cleaning Helpers
+        
+        /** Extracts the first integer from a rank string for numerical sorting. */
+        function getNumericalRank(rankString) {
+            if (!rankString || rankString.includes('N/A')) return Infinity; 
+            const match = rankString.match(/(\d+)(st|nd|rd|th)?/);
+            return match ? parseInt(match[1], 10) : Infinity;
+        }
+
+        /** Converts NAAC Grade to a numerical score for consistent sorting. Higher is better. */
+        function getNumericalGrade(grade) {
+            if (!grade || grade === 'N/A') return -1;
+            const gradeMap = {
+                'A++': 6, 'A+': 5, 'A': 4,
+                'B++': 3, 'B+': 2, 'B': 1,
+                'C': 0 
+            };
+            return gradeMap[grade] !== undefined ? gradeMap[grade] : -1;
+        }
+
+        // 3. Filtering Logic
+        function filterData(data) {
+            const searchValue = document.getElementById('search').value.toLowerCase().trim();
+            const typeValue = document.getElementById('type-filter').value;
+            const divisionValue = document.getElementById('division-filter').value;
+            const gradeValue = document.getElementById('grade-filter').value;
+            const focusValue = document.getElementById('focus-filter').value;
+
+            return data.filter(item => {
+                // Search filter (Name, Location, Focus)
+                const searchMatch = 
+                    item['Institution Name'].toLowerCase().includes(searchValue) ||
+                    item['Location (City/Area)'].toLowerCase().includes(searchValue) ||
+                    item['Focus Area Tag'].toLowerCase().includes(searchValue);
+
+                // Dropdown filters
+                const typeMatch = !typeValue || item.Type === typeValue;
+                const divisionMatch = !divisionValue || item.Division === divisionValue;
+                const gradeMatch = !gradeValue || item['NAAC Grade'] === gradeValue;
+                // Focus is a comma-separated list, so we check if the selected value is included
+                const focusMatch = !focusValue || (item['Focus Area Tag'] && item['Focus Area Tag'].includes(focusValue));
+
+                return searchMatch && typeMatch && divisionMatch && gradeMatch && focusMatch;
+            });
+        }
+
+        // 4. Sorting Logic
+        function sortData(data) {
+            return data.sort((a, b) => {
+                let comparison = 0;
+                let valA, valB;
+
+                switch (currentSortColumn) {
+                    case 'Established Year':
+                        valA = parseFloat(a['Established Year']) || Infinity;
+                        valB = parseFloat(b['Established Year']) || Infinity;
+                        // For year, we sort ascending by default (oldest first).
+                        comparison = valA - valB;
+                        break;
+                    case 'NAAC Grade':
+                        valA = getNumericalGrade(a['NAAC Grade']);
+                        valB = getNumericalGrade(b['NAAC Grade']);
+                        // For grade, we sort descending by default (A++ first).
+                        comparison = valB - valA; 
+                        break;
+                    case 'NIRF Rank 2025 (University/Overall)':
+                        valA = getNumericalRank(a['NIRF Rank 2025 (University/Overall)']);
+                        valB = getNumericalRank(b['NIRF Rank 2025 (University/Overall)']);
+                        // For rank, we sort ascending by default (lower number is better rank).
+                        comparison = valA - valB;
+                        break;
+                    default:
+                        // Default to sorting by Institution Name
+                        valA = a['Institution Name'].toUpperCase();
+                        valB = b['Institution Name'].toUpperCase();
+                        if (valA < valB) comparison = -1;
+                        if (valA > valB) comparison = 1;
+                        break;
+                }
+
+                // Apply ascending/descending modifier based on current state
+                return isAscending ? comparison : -comparison;
+            });
+        }
+
+        // 5. Card Rendering Logic
+        function createCardHtml(item, index) {
+            const name = item['Institution Name'];
+            const division = item.Division || 'N/A';
+            const type = item.Type || 'N/A';
+            const location = item['Location (City/Area)'] || 'N/A';
+            const year = item['Established Year'] && item['Established Year'] !== 'N/A' ? Math.floor(parseFloat(item['Established Year'])) : 'N/A';
+            const naacGrade = item['NAAC Grade'] || 'N/A';
+            const nirfRank = item['NIRF Rank 2025 (University/Overall)'] || 'N/A';
+            const focus = item['Focus Area Tag'] || 'N/A';
+
+            // Function to determine badge style based on value
+            const getBadgeClass = (key, value) => {
+                if (value === 'A++') return 'bg-green-600 text-white font-bold';
+                if (value === 'A' || value === 'A+') return 'bg-lime-500 text-white';
+                if (key.includes('Rank') && getNumericalRank(value) <= 100 && getNumericalRank(value) !== Infinity) return 'bg-indigo-600 text-white font-bold';
+                if (value === 'N/A' || value === '') return 'bg-gray-200 text-gray-700';
+                return 'bg-blue-500 text-white';
+            };
+            
+            // Function to display an icon based on value
+            const getIcon = (key, value) => {
+                if (key.includes('NAAC')) {
+                    if (value.startsWith('A')) return `<i data-lucide="award" class="w-4 h-4 text-green-500"></i>`;
+                    return `<i data-lucide="graduation-cap" class="w-4 h-4 text-gray-500"></i>`;
+                }
+                if (key.includes('Rank')) {
+                    if (getNumericalRank(value) !== Infinity) return `<i data-lucide="trending-up" class="w-4 h-4 text-indigo-500"></i>`;
+                    return `<i data-lucide="bar-chart-3" class="w-4 h-4 text-gray-500"></i>`;
+                }
+                return '';
+            }
+            
+            // Staggered delay for CSS animation
+            const animationDelay = (index * 0.05) + 's';
+
+
+            return `
+                <div class="card-enter-active bg-white p-6 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition duration-300 border-l-4 border-r-4 border-indigo-400/50 hover:border-indigo-600/70" style="animation-delay: ${animationDelay};">
+                    <div class="flex items-start justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${getBadgeClass('Type', type)} shadow-inner">
+                            ${type}
+                        </span>
+                        <span class="text-sm font-medium text-gray-600 flex items-center p-1 bg-gray-50 rounded-lg">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-red-400 mr-1"></i>
+                            ${location}
+                        </span>
+                    </div>
+
+                    <h2 class="text-2xl font-extrabold text-gray-900 mb-4 leading-snug tracking-tight">${name}</h2>
+
+                    <div class="space-y-3 pt-3 border-t border-gray-100">
+                        <div class="flex justify-between items-center text-sm text-gray-700">
+                            <span class="font-medium flex items-center text-gray-600">
+                                <i data-lucide="landmark" class="w-4 h-4 text-blue-500 mr-2"></i>
+                                Division: <span class="ml-1 font-semibold text-gray-800">${division}</span>
+                            </span>
+                            <span class="font-medium flex items-center text-gray-600">
+                                <i data-lucide="calendar" class="w-4 h-4 text-blue-500 mr-2"></i>
+                                Estd: <span class="ml-1 font-semibold text-gray-800">${year}</span>
+                            </span>
+                        </div>
+
+                        <div class="text-sm text-gray-700">
+                            <span class="font-medium flex items-start text-gray-600">
+                                <i data-lucide="tag" class="w-4 h-4 text-blue-500 mt-1 mr-2 flex-shrink-0"></i>
+                                Focus:
+                                <span class="ml-1 font-normal text-gray-800">${focus}</span>
+                            </span>
+                        </div>
+                        
+                        <div class="flex items-center text-base py-1 px-2 rounded-lg bg-yellow-50/50 border border-yellow-100">
+                            <div class="w-1/2 flex items-center">
+                                ${getIcon('NAAC', naacGrade)}
+                                <span class="ml-2 font-medium text-gray-700">NAAC Grade:</span>
+                            </div>
+                            <span class="w-1/2 text-right font-extrabold text-xl ${naacGrade === 'A++' ? 'text-green-600' : 'text-gray-800'}">
+                                ${naacGrade}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center text-base py-1 px-2 rounded-lg bg-indigo-50/50 border border-indigo-100">
+                            <div class="w-1/2 flex items-center">
+                                ${getIcon('Rank', nirfRank)}
+                                <span class="ml-2 font-medium text-gray-700">NIRF Rank:</span>
+                            </div>
+                            <span class="w-1/2 text-right font-extrabold text-xl ${getNumericalRank(nirfRank) <= 100 ? 'text-indigo-600' : 'text-gray-800'}">
+                                ${nirfRank}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCards(filteredAndSortedData) {
+            const container = document.getElementById('college-cards');
+            const info = document.getElementById('results-info');
+
+            // Set temporary info message and clear cards instantly for new filter
+            info.textContent = "Updating results...";
+            container.innerHTML = '';
+            
+            if (filteredAndSortedData.length === 0) {
+                info.textContent = "No institutions match your current filters. Try adjusting your search. 😔";
+                // Re-initialize icons (just in case)
+                lucide.createIcons();
+                return;
+            }
+
+            info.textContent = `Displaying ${filteredAndSortedData.length} of ${collegeData.length} institutions.`;
+            
+            const cardHtml = filteredAndSortedData.map(createCardHtml).join('');
+            container.innerHTML = cardHtml;
+
+            // Re-initialize icons after content is rendered
+            lucide.createIcons();
+        }
+
+        // 6. Main Filter and Render Handler
+        function filterAndRender() {
+            const filteredData = filterData(collegeData);
+            const sortedData = sortData(filteredData);
+            renderCards(sortedData);
+            updateSortButtonStyles();
+        }
+
+        // 7. Update Sort Button Styles (Enhanced)
+        function updateSortButtonStyles() {
+            document.querySelectorAll('.sort-btn').forEach(button => {
+                // Reset styles
+                button.classList.remove('bg-indigo-600', 'text-white', 'font-extrabold', 'shadow-lg', 'shadow-indigo-500/50');
+                button.classList.add('bg-gray-100', 'text-gray-700', 'font-medium', 'hover:bg-gray-200');
+
+                // Remove existing arrow icons
+                button.innerHTML = button.textContent.replace(' ▲', '').replace(' ▼', '').trim();
+                
+                if (button.getAttribute('data-sort-column') === currentSortColumn) {
+                    button.classList.remove('bg-gray-100', 'text-gray-700', 'font-medium', 'hover:bg-gray-200');
+                    button.classList.add('bg-indigo-600', 'text-white', 'font-extrabold', 'shadow-lg', 'shadow-indigo-500/50');
+                    
+                    const arrow = isAscending ? ' ▲' : ' ▼';
+                    button.innerHTML += arrow;
+                }
+            });
+        }
+
+
+        // 8. Setup Listeners
+        function setupListeners() {
+            // Attach sort listeners
+            document.querySelectorAll('.sort-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const newSortColumn = button.getAttribute('data-sort-column');
+                    
+                    // Determine direction if clicking the same column
+                    if (currentSortColumn === newSortColumn) {
+                        // Reverse the sort order
+                        isAscending = !isAscending;
+                    } else {
+                        currentSortColumn = newSortColumn;
+                        // For a new column, determine the appropriate default sort order
+                        const defaultDescendingColumns = ['NAAC Grade']; // Higher is better
+                        isAscending = !defaultDescendingColumns.includes(newSortColumn);
+                    }
+                    
+                    // Re-apply filters, which will also trigger the sort
+                    filterAndRender();
+                });
+            });
+
+            // Attach filter listeners
+            const filters = [
+                document.getElementById('search'),
+                document.getElementById('type-filter'),
+                document.getElementById('division-filter'),
+                document.getElementById('grade-filter'),
+                document.getElementById('focus-filter')
+            ];
+
+            filters.forEach(element => {
+                if(element) {
+                    // Use a slight debounce for the search input to prevent excessive calls
+                    if (element.id === 'search') {
+                        let timeout = null;
+                        element.addEventListener('input', () => {
+                            clearTimeout(timeout);
+                            timeout = setTimeout(filterAndRender, 300); // 300ms debounce
+                        });
+                    } else {
+                        element.addEventListener('change', filterAndRender);
+                    }
+                }
+            });
+        }
+
+
+        // 9. Initialize the page
+        function init() {
+            // 1. Populate all dropdown options
+            populateFilters(collegeData);
+            
+            // 2. Setup all click/change listeners
+            setupListeners();
+            
+            // 3. Initial rendering of the full table
+            filterAndRender(); 
+        }
+
+        // Run the initialization once the DOM is ready
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

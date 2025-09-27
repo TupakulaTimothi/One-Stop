@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Post-12th Career Guide</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide icons for visual flair -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            padding: 2rem 1rem;
+        }
+        .main-container {
+            max-width: 900px; 
+            width: 100%;
+            background-color: white;
+            padding: 3rem; 
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+        }
+        select, button, input {
+            transition: all 0.3s ease;
+        }
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%231f2937' d='M5 8l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.5em 1.5em;
+        }
+        .pass-status {
+            background-color: #d1fae5; /* Green 100 */
+            color: #065f46; /* Green 800 */
+            border-color: #34d399; /* Green 400 */
+        }
+        .fail-status {
+            background-color: #fee2e2; /* Red 100 */
+            color: #991b1b; /* Red 800 */
+            border-color: #f87171; /* Red 400 */
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-2">
+                <span class="text-indigo-600">Ultimate</span> Post-12th Career Guide
+            </h1>
+            <p class="text-lg text-gray-500 max-w-xl mx-auto">
+                Step 1: Verify your marks. Step 2: Explore your future pathways.
+            </p>
+        </header>
+
+        <!-- STEP 1: SCORE CHECKER -->
+        <div id="score-checker-container" class="p-6 bg-white rounded-xl shadow-lg border border-indigo-300 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-8 h-8 p-1 bg-indigo-600 text-white rounded-full mr-3 flex items-center justify-center font-bold">1</span>
+                Intermediate Score Verification
+            </h2>
+
+            <form id="score-form">
+                <!-- Branch Selector -->
+                <div class="mb-5">
+                    <label for="branch-select" class="block text-sm font-medium text-gray-700 mb-2">Select Your Intermediate Branch:</label>
+                    <select id="branch-select" class="block w-full rounded-lg border-gray-300 shadow-sm p-3 border-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="" disabled selected>-- Choose Your Stream --</option>
+                        <!-- Options populated by JS -->
+                    </select>
+                </div>
+
+                <!-- Marks Input Grid -->
+                <div id="marks-input-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6 transition-all duration-300" style="max-height: 0; overflow: hidden;">
+                    <!-- Inputs populated dynamically by JS -->
+                </div>
+                
+                <!-- Result Display -->
+                <div id="result-status" class="hidden p-4 rounded-xl border-2 mb-6 text-center font-semibold transition-all duration-300"></div>
+
+                <!-- Calculate Button -->
+                <button type="submit" id="calculate-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md disabled:bg-indigo-300 transition duration-150" disabled>
+                    Check Result & Unlock Career Guide
+                </button>
+            </form>
+        </div>
+
+        <!-- STEP 2: GUIDED CAREER SELECTOR (Hidden until Pass) -->
+        <div id="career-selector-container" class="hidden">
+             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-8 h-8 p-1 bg-indigo-600 text-white rounded-full mr-3 flex items-center justify-center font-bold">2</span>
+                Explore Your Future Pathways
+            </h2>
+            <div class="space-y-8 p-6 bg-gray-50 rounded-xl border border-indigo-200 shadow-inner">
+                <!-- STEP 2A: Select Stream -->
+                <div>
+                    <label for="stream-selector" class="block text-xl font-semibold text-gray-700 mb-3 flex items-center">
+                        <i data-lucide="Compass" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                        Choose a Broad Career Stream
+                    </label>
+                    <select id="stream-selector" class="block w-full rounded-xl shadow-md p-4 text-lg border-2 border-gray-300 focus:border-indigo-500 cursor-pointer">
+                        <option value="" disabled selected>-- Select a Stream --</option>
+                        <!-- Options populated by JS -->
+                    </select>
+                </div>
+
+                <!-- STEP 2B: Select Degree -->
+                <div>
+                    <label for="degree-selector" class="block text-xl font-semibold text-gray-700 mb-3 flex items-center">
+                        <i data-lucide="Rocket" class="w-5 h-5 mr-2 text-gray-400" id="step-2b-icon"></i>
+                        Select a Specific Degree
+                    </label>
+                    <select id="degree-selector" disabled class="block w-full rounded-xl shadow-md p-4 text-lg border-2 border-gray-300 bg-gray-200 cursor-not-allowed focus:border-indigo-500">
+                        <option value="" disabled selected>-- Select a Stream first --</option>
+                        <!-- Options populated by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Career Details Display -->
+            <div id="details-container" class="mt-10 p-8 bg-white rounded-xl shadow-2xl border-t-4 border-indigo-600 hidden transition-all duration-500">
+                <h3 class="text-3xl font-bold text-gray-900 mb-6 border-b pb-3" id="detail-title"></h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Eligibility Card -->
+                    <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-700 flex items-center mb-1"><i data-lucide="UserCheck" class="w-5 h-5 mr-2"></i> Eligibility</h4>
+                        <p class="text-gray-700" id="detail-eligibility"></p>
+                    </div>
+                    
+                    <!-- Duration Card -->
+                    <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-700 flex items-center mb-1"><i data-lucide="Clock" class="w-5 h-5 mr-2"></i> Duration</h4>
+                        <p class="text-gray-700" id="detail-duration"></p>
+                    </div>
+
+                    <!-- Entrance Exams Card -->
+                    <div class="md:col-span-2 p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-700 flex items-center mb-1"><i data-lucide="GraduationCap" class="w-5 h-5 mr-2"></i> Key Entrance Exam(s)</h4>
+                        <p class="text-gray-700" id="detail-exams"></p>
+                    </div>
+
+                    <!-- Job Opportunities Card -->
+                    <div class="md:col-span-2 p-4 bg-pink-50 rounded-lg border border-pink-200">
+                        <h4 class="font-bold text-pink-700 flex items-center mb-1"><i data-lucide="Briefcase" class="w-5 h-5 mr-2"></i> Major Job Opportunities</h4>
+                        <p class="text-gray-700" id="detail-jobs"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // --- DATA STRUCTURES ---
+        
+        // Define ALL subject names and their Max Marks, and if they are a Language paper.
+        const SUBJECT_CONFIG = {
+            // Language Configuration (Single 100-mark paper for all streams)
+            'English': [100, true], 'Second Language': [100, true], 
+
+            // Core Subjects (MPC/BiPC) - 75 Max
+            'Mathematics IA': [75, false], 'Mathematics IB': [75, false],
+            'Mathematics IIA': [75, false], 'Mathematics IIB': [75, false],
+            'Mathematics': [150, false], // Used in MEC
+
+            // Theory Subjects (Physics, Chemistry, Botany, Zoology) - New Max: 60
+            'Physics I': [60, false], 'Physics II': [60, false],
+            'Chemistry I': [60, false], 'Chemistry II': [60, false],
+            'Botany I': [60, false], 'Botany II': [60, false],
+            'Zoology I': [60, false], 'Zoology II': [60, false],
+
+            // Practicals
+            'Practicals (Physics + Chemistry)': [60, false], 
+            'Practicals (Biology + Physics + Chemistry)': [90, false], 
+
+            // Commerce/Arts Subjects - 100 Max
+            'Civics': [100, false], 'Economics': [100, false],
+            'Commerce': [100, false], 'History': [100, false],
+
+            // Vocational Subjects - 100 Max
+            'Vocational Theory I': [100, false], 'Vocational Theory II': [100, false],
+            'Vocational Practical': [100, false]
+        };
+
+        // Helper function to create subject list from names
+        const createSubjectList = (names) => names.map(name => ({
+            name: name,
+            max: SUBJECT_CONFIG[name][0],
+            isLanguage: SUBJECT_CONFIG[name][1]
+        }));
+
+        const BRANCH_SUBJECTS = {
+            'MPC': {
+                name: 'MPC (Maths, Physics, Chemistry)', 
+                // Total: 100+100 + (4*75) + (4*60) + 60 = 200 + 300 + 240 + 60 = 800
+                total: 800, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 
+                    'Mathematics IA', 'Mathematics IB', 'Mathematics IIA', 'Mathematics IIB',
+                    'Physics I', 'Physics II', 'Chemistry I', 'Chemistry II',
+                    'Practicals (Physics + Chemistry)'
+                ]),
+            },
+            'BiPC': {
+                name: 'BiPC (Biology, Physics, Chemistry)', 
+                // Total: 100+100 + (4*60) + (4*60) + 90 = 200 + 240 + 240 + 90 = 770
+                total: 770, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 
+                    'Botany I', 'Botany II', 'Zoology I', 'Zoology II',
+                    'Physics I', 'Physics II', 'Chemistry I', 'Chemistry II',
+                    'Practicals (Biology + Physics + Chemistry)'
+                ]),
+            },
+            'CEC': {
+                name: 'CEC (Civics, Economics, Commerce)', 
+                // Total: 5 * 100 = 500
+                total: 500, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 'Civics', 'Economics', 'Commerce'
+                ])
+            },
+            'MEC': {
+                name: 'MEC (Maths, Economics, Commerce)', 
+                // Total: 100+100 + 150 + 100+100 = 550
+                total: 550, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 'Mathematics', 'Economics', 'Commerce'
+                ])
+            },
+            'HEC': {
+                name: 'HEC (History, Economics, Civics)', 
+                // Total: 5 * 100 = 500
+                total: 500, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 'History', 'Economics', 'Civics'
+                ])
+            },
+            'Vocational': {
+                name: 'Vocational (Example: Computer Science)', 
+                // Total: 5 * 100 = 500
+                total: 500, 
+                subjects: createSubjectList([
+                    'English', 'Second Language', 
+                    'Vocational Theory I', 'Vocational Theory II', 'Vocational Practical'
+                ])
+            }
+        };
+
+        const CAREER_STREAMS = {
+            "Engineering & Technology": [
+                { name: "B.Tech / B.E. (Engineering)", eligibility: "12th with PCM", exams: "JEE Main, JEE Advanced, State CETs", duration: "4 years", jobs: "Software Engineer, Data Scientist, Mechanical Engineer, Civil Engineer, Electrical Engineer, Core Tech Jobs" },
+                { name: "B.Arch (Architecture)", eligibility: "12th with PCM + NATA/JEE Paper 2 score", exams: "NATA, JEE Main Paper 2", duration: "5 years", jobs: "Architect, Urban Planner, Landscape Designer, Interior Designer, Design Consultant" },
+                { name: "BCA (Computer Applications)", eligibility: "12th (often with Maths as a subject)", exams: "Merit-based or College Entrance Exams", duration: "3 years", jobs: "Software Developer, Web Designer, App Developer, System Administrator, IT Support Specialist" }
+            ],
+            "Medical & Health Sciences": [
+                { name: "MBBS (Medicine)", eligibility: "12th with PCB", exams: "NEET-UG (National Eligibility cum Entrance Test)", duration: "5.5 (4.5 academic + 1 yr internship)", jobs: "Doctor, Surgeon, General Practitioner, Hospital Administration" },
+                { name: "BDS (Dentistry)", eligibility: "12th with PCB", exams: "NEET-UG", duration: "5 (4 academic + 1 yr internship)", jobs: "Dentist, Dental Consultant, Orthodontist (after post-graduation)" },
+                { name: "B.Sc. Nursing", eligibility: "12th with PCB", exams: "AIIMS Nursing Entrance, State-level Entrance Exams", duration: "4 years", jobs: "Registered Nurse, Clinical Instructor, Military Nurse, Public Health Worker" }
+            ],
+            "Science Degrees": [
+                { name: "B.Sc. (Core Sciences)", eligibility: "12th with respective subjects (PCM/PCB)", exams: "Merit-based or University Entrance (e.g., CUET)", duration: "3 years", jobs: "Lab Technician, Research Assistant, Quality Control, Science Educator, Data Analyst (with skills)" },
+                { name: "B.Sc. Data Science / Statistics", eligibility: "12th with PCM", exams: "Merit or Specific University Entrance Exams", duration: "3 years", jobs: "Data Analyst, Business Intelligence Analyst, Statistician, Machine Learning Assistant" }
+            ],
+            "Commerce & Finance": [
+                { name: "B.Com (Commerce & Accounting)", eligibility: "12th Commerce/Any Stream", exams: "Merit-based or University Entrance (e.g., CUET)", duration: "3 years", jobs: "Accountant, Auditor, Tax Consultant, Financial Analyst (after professional courses like CA/CFA)" },
+                { name: "BBA/BBM (Business Management)", eligibility: "12th Any Stream", exams: "IPMAT (for IIMs), SET, UGAT, or College Entrance", duration: "3 years", jobs: "Business Manager, Marketing Executive, Human Resources Specialist, Entrepreneurship" }
+            ],
+            "Law": [
+                { name: "Integrated Law (BA LLB, BBA LLB)", eligibility: "12th Any Stream", exams: "CLAT (Common Law Admission Test), AILET, State Law Entrances", duration: "5 years", jobs: "Lawyer, Corporate Law Consultant, Legal Advisor, Judiciary (after qualifying exams)" }
+            ],
+            "Arts & Humanities": [
+                { name: "BA (History, Psychology, Journalism, Languages)", eligibility: "12th Any Stream", exams: "Merit-based or University Entrance (e.g., CUET)", duration: "3 years", jobs: "Content Writer, Journalist, PR Specialist, Counsellor, NGO Sector, Civil Services" }
+            ],
+            "Agriculture & Allied Sciences": [
+                { name: "B.Sc. Agriculture / Horticulture", eligibility: "12th with PCB/PCMB/Agriculture", exams: "ICAR-AIEEA, State Agriculture CETs", duration: "4 years", jobs: "Agricultural Officer, Research Scientist, Farm Manager, Crop Consultant" }
+            ],
+            "Vocational Degrees": [
+                { name: "B.Voc (Skill-based UG Programs)", eligibility: "12th Any Stream", exams: "Merit-based or Direct Admission", duration: "3 years", jobs: "Specialized roles based on trade (e.g., Retail, Media, Paramedics, IT)" }
+            ]
+        };
+
+        // --- DOM ELEMENTS ---
+        const branchSelect = document.getElementById('branch-select');
+        const marksInputGrid = document.getElementById('marks-input-grid');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const scoreForm = document.getElementById('score-form');
+        const resultStatus = document.getElementById('result-status');
+        const careerSelectorContainer = document.getElementById('career-selector-container');
+        
+        const streamSelector = document.getElementById('stream-selector');
+        const degreeSelector = document.getElementById('degree-selector');
+        const detailsContainer = document.getElementById('details-container');
+        const step2bIcon = document.getElementById('step-2b-icon');
+
+        // --- SCORE CHECKER LOGIC ---
+
+        function populateBranchSelector() {
+            Object.keys(BRANCH_SUBJECTS).forEach(key => {
+                const branch = BRANCH_SUBJECTS[key];
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = branch.name;
+                branchSelect.appendChild(option);
+            });
+            // Re-enable button
+            calculateBtn.disabled = false;
+        }
+
+        function handleBranchSelection() {
+            const selectedKey = branchSelect.value;
+            marksInputGrid.innerHTML = '';
+            
+            // Show/hide grid by adjusting max-height
+            if (selectedKey) {
+                marksInputGrid.style.maxHeight = '800px'; // Increased max-height for visibility
+                marksInputGrid.style.paddingTop = '1rem';
+                marksInputGrid.style.paddingBottom = '1rem';
+            } else {
+                marksInputGrid.style.maxHeight = '0';
+                marksInputGrid.style.paddingTop = '0';
+                marksInputGrid.style.paddingBottom = '0';
+            }
+
+            if (!selectedKey) return;
+
+            const branch = BRANCH_SUBJECTS[selectedKey];
+            
+            branch.subjects.forEach((subject, index) => {
+                const div = document.createElement('div');
+                div.className = 'col-span-1';
+                
+                const label = document.createElement('label');
+                label.htmlFor = `mark-${index}`;
+                label.className = 'block text-xs font-medium text-gray-700 truncate';
+                label.textContent = `${subject.name} (Max: ${subject.max})`;
+                
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.id = `mark-${index}`;
+                input.name = `mark-${index}`;
+                input.className = 'mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 text-sm border focus:ring-indigo-500 focus:border-indigo-500';
+                input.min = "0";
+                input.max = subject.max;
+                input.placeholder = `Score out of ${subject.max}`;
+                input.required = true;
+
+                div.appendChild(label);
+                div.appendChild(input);
+                marksInputGrid.appendChild(div);
+            });
+        }
+
+        function calculateGrade(percentage) {
+            if (percentage >= 75) return 'A+ (Distinction)';
+            if (percentage >= 60) return 'A (First Division)';
+            if (percentage >= 50) return 'B (Second Division)';
+            if (percentage >= 35) return 'C (Third Division)';
+            return 'D (Needs Improvement)';
+        }
+
+        function checkResult(event) {
+            event.preventDefault();
+            
+            const selectedKey = branchSelect.value;
+            if (!selectedKey) return;
+
+            const branch = BRANCH_SUBJECTS[selectedKey];
+            let totalMarksObtained = 0;
+            let totalMaxMarks = 0;
+            let failedSubjects = new Set(); 
+            const marksArray = [];
+
+            const inputs = marksInputGrid.querySelectorAll('input');
+            const requiredLanguagePassMark = 35;
+
+            // 1. Validate inputs, calculate totals, and perform individual paper pass checks
+            for (let i = 0; i < inputs.length; i++) {
+                const input = inputs[i];
+                const marks = parseInt(input.value);
+                const subject = branch.subjects[i];
+                const subjectName = subject.name;
+                const max = subject.max;
+
+                // Input Validation
+                if (isNaN(marks) || marks < 0 || marks > max) {
+                    resultStatus.className = 'p-4 rounded-xl border-2 fail-status';
+                    resultStatus.innerHTML = '<i data-lucide="XCircle" class="w-5 h-5 inline-block mr-2"></i> Error: Please enter valid marks for all subjects.';
+                    lucide.createIcons();
+                    return; 
+                }
+
+                totalMarksObtained += marks;
+                totalMaxMarks += max;
+                marksArray.push(marks);
+
+                if (subject.isLanguage) {
+                    // Language Rule: Must be >= 35 (out of 100)
+                    if (max === 100 && marks < requiredLanguagePassMark) {
+                         failedSubjects.add(`${subjectName} (Failed: Needs ${requiredLanguagePassMark} out of ${max})`);
+                    }
+                } else {
+                    // General Pass Rule: Must be >= 35% of max marks
+                    const minPassMarkIndividual = Math.ceil(max * 0.35); 
+                    
+                    if (marks < minPassMarkIndividual) {
+                        failedSubjects.add(`${subjectName} (Failed: Needs ${minPassMarkIndividual} out of ${max})`);
+                    }
+                }
+            }
+
+            // 2. Determine final status
+            const overallPercentage = (totalMarksObtained / totalMaxMarks) * 100;
+            const finalGrade = calculateGrade(overallPercentage);
+
+            const uniqueFailedSubjects = [...failedSubjects];
+
+            if (uniqueFailedSubjects.length > 0) {
+                // FAIL SCENARIO
+                resultStatus.className = 'p-4 rounded-xl border-2 fail-status';
+                resultStatus.innerHTML = `
+                    <p class="text-xl font-extrabold mb-2">STATUS: FAIL</p>
+                    <p>Total: ${totalMarksObtained} / ${totalMaxMarks} (${overallPercentage.toFixed(2)}%)</p>
+                    <p class="mt-2 text-sm font-bold">Failed Subjects:</p>
+                    <p class="text-sm text-red-900 leading-tight">${uniqueFailedSubjects.join('<br>')}</p>
+                    <p class="mt-2 text-sm">You must pass all required papers to proceed to the career guide.</p>
+                `;
+                careerSelectorContainer.classList.add('hidden');
+            } else {
+                // PASS SCENARIO
+                resultStatus.className = 'p-4 rounded-xl border-2 pass-status';
+                resultStatus.innerHTML = `
+                    <p class="text-xl font-extrabold mb-2">STATUS: PASS! 🎉</p>
+                    <p>Total Marks: ${totalMarksObtained} / ${totalMaxMarks}</p>
+                    <p>Percentage: <strong class="text-green-800">${overallPercentage.toFixed(2)}%</strong></p>
+                    <p>Grade: <strong class="text-green-900">${finalGrade}</strong></p>
+                    <p class="mt-3 text-sm font-bold">The Career Guide is now unlocked!</p>
+                `;
+                careerSelectorContainer.classList.remove('hidden');
+            }
+            resultStatus.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- GUIDED SELECTOR LOGIC ---
+
+        function populateStreamSelector() {
+            Object.keys(CAREER_STREAMS).forEach(stream => {
+                const option = document.createElement('option');
+                option.value = stream;
+                option.textContent = stream;
+                streamSelector.appendChild(option);
+            });
+        }
+
+        function handleCareerStreamSelection() {
+            const selectedStream = streamSelector.value;
+            degreeSelector.innerHTML = '<option value="" disabled selected>-- Select a Degree --</option>'; 
+            degreeSelector.disabled = true;
+            degreeSelector.classList.remove('bg-white');
+            degreeSelector.classList.add('bg-gray-200', 'cursor-not-allowed');
+            detailsContainer.classList.add('hidden'); 
+            
+            step2bIcon.classList.remove('text-indigo-600');
+            step2bIcon.classList.add('text-gray-400');
+
+            if (selectedStream) {
+                const degrees = CAREER_STREAMS[selectedStream];
+                degrees.forEach((degree, index) => {
+                    const option = document.createElement('option');
+                    option.value = index; 
+                    option.textContent = degree.name;
+                    degreeSelector.appendChild(option);
+                });
+                
+                degreeSelector.disabled = false;
+                degreeSelector.classList.add('bg-white');
+                degreeSelector.classList.remove('bg-gray-200', 'cursor-not-allowed');
+                step2bIcon.classList.add('text-indigo-600');
+                step2bIcon.classList.remove('text-gray-400');
+            }
+            lucide.createIcons();
+        }
+
+        function handleDegreeSelection() {
+            const selectedStream = streamSelector.value;
+            const selectedIndex = degreeSelector.value;
+
+            if (selectedStream && selectedIndex !== "") {
+                const selectedDegree = CAREER_STREAMS[selectedStream][parseInt(selectedIndex)];
+                
+                // Populate the detail container fields
+                document.getElementById('detail-title').textContent = selectedDegree.name;
+                document.getElementById('detail-eligibility').textContent = selectedDegree.eligibility;
+                document.getElementById('detail-duration').textContent = selectedDegree.duration;
+                document.getElementById('detail-exams').textContent = selectedDegree.exams;
+                document.getElementById('detail-jobs').textContent = selectedDegree.jobs;
+
+                // Show the container
+                detailsContainer.classList.remove('hidden');
+                lucide.createIcons(); 
+            }
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Score Checker Setup
+            populateBranchSelector();
+            branchSelect.addEventListener('change', handleBranchSelection);
+            scoreForm.addEventListener('submit', checkResult);
+
+            // Guided Selector Setup
+            populateStreamSelector();
+            streamSelector.addEventListener('change', handleCareerStreamSelection);
+            degreeSelector.addEventListener('change', handleDegreeSelection);
+            
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

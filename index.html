@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Stop - Personalized Career & Education Advisor for Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Global Styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background:#F3F4F6; color:#111827; overflow-x:hidden; }
+
+    /* --- Keyframe Animations for Bubbles --- */
+    /* Varied float animations for a more natural look */
+    @keyframes bubble-float-1 {
+        0% { transform: translateY(0) translateX(0px) scale(0.6); opacity: 0.5; }
+        50% { transform: translateY(-50vh) translateX(20px) scale(0.8); opacity: 0.3; }
+        100% { transform: translateY(-100vh) translateX(-20px) scale(1); opacity: 0; }
+    }
+    @keyframes bubble-float-2 {
+        0% { transform: translateY(0) translateX(0px) scale(0.4); opacity: 0.4; }
+        50% { transform: translateY(-60vh) translateX(-30px) scale(0.7); opacity: 0.2; }
+        100% { transform: translateY(-110vh) translateX(10px) scale(1.1); opacity: 0; }
+    }
+    @keyframes bubble-float-3 {
+        0% { transform: translateY(0) translateX(0px) scale(0.7); opacity: 0.6; }
+        50% { transform: translateY(-40vh) translateX(10px) scale(0.9); opacity: 0.4; }
+        100% { transform: translateY(-90vh) translateX(-10px) scale(1.2); opacity: 0; }
+    }
+    @keyframes bubble-float-4 {
+        0% { transform: translateY(0) translateX(0px) scale(0.5); opacity: 0.4; }
+        50% { transform: translateY(-70vh) translateX(5px) scale(0.8); opacity: 0.2; }
+        100% { transform: translateY(-120vh) translateX(-5px) scale(1.1); opacity: 0; }
+    }
+    @keyframes bubble-float-5 {
+        0% { transform: translateY(0) translateX(0px) scale(0.3); opacity: 0.3; }
+        50% { transform: translateY(-55vh) translateX(-15px) scale(0.6); opacity: 0.15; }
+        100% { transform: translateY(-105vh) translateX(25px) scale(0.9); opacity: 0; }
+    }
+    @keyframes bubble-float-6 {
+        0% { transform: translateY(0) translateX(0px) scale(0.8); opacity: 0.7; }
+        50% { transform: translateY(-45vh) translateX(25px) scale(1); opacity: 0.5; }
+        100% { transform: translateY(-95vh) translateX(-5px) scale(1.3); opacity: 0; }
+    }
+
+
+    /* --- Navigation Bar --- */
+    .header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 15px 40px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        position: sticky; top: 0; z-index: 1000;
+    }
+    .logo { 
+        font-size: 1.5rem; font-weight: 700; color: #1E3A8A; 
+        display: flex; align-items: center; text-decoration: none;
+    }
+    .logo img { height: 30px; margin-right: 10px; vertical-align: middle; }
+    .nav-links a { text-decoration: none; color: #374151; margin-left: 20px; transition: color 0.3s; }
+    .nav-links a:hover { color: #3B82F6; }
+
+    /* Utility Button */
+    .btn { 
+        background:#3B82F6; color:white; font-weight:600; font-size:1.1rem; 
+        padding:12px 30px; border:none; border-radius:30px; cursor:pointer; 
+        transition:0.3s ease, transform 0.3s ease; 
+        text-decoration: none; display: inline-block;
+    }
+    .btn:hover { transform:scale(1.05); background:#2563EB; }
+
+    /* --- Hero Section --- */
+    .hero {
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+        padding:80px 20px 0; 
+        background:#1E3A8A; 
+        color:white;
+        position: relative; 
+        overflow: hidden; 
+    }
+
+    /* Common bubble properties for manual copying */
+    .bubble-element {
+        position: absolute; background: rgba(255, 255, 255, 0.3); border-radius: 50%; 
+        pointer-events: none; z-index: 0; bottom: -50px; opacity: 0;
+    }
+
+    /* Bubble 1 (::before) */
+    .hero::before {
+        content: ''; left: 10%; width: 30px; height: 30px;
+        animation: bubble-float-1 25s linear infinite; animation-delay: 2s;
+        /* Common properties */
+        position: absolute; background: rgba(255, 255, 255, 0.3); border-radius: 50%; 
+        pointer-events: none; z-index: 0; bottom: -50px; opacity: 0;
+    }
+
+    /* Bubble 2 (::after) */
+    .hero::after {
+        content: ''; left: 40%; width: 50px; height: 50px;
+        animation: bubble-float-2 30s linear infinite; animation-delay: 8s;
+        /* Common properties */
+        position: absolute; background: rgba(255, 255, 255, 0.25); border-radius: 50%; 
+        pointer-events: none; z-index: 0; bottom: -50px; opacity: 0;
+    }
+
+    /* Individual Bubble 3 through 9 */
+    .bubble-3 { left: 70%; width: 40px; height: 40px; animation: bubble-float-3 28s linear infinite; animation-delay: 5s;
+        position: absolute; background: rgba(255, 255, 255, 0.35); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-4 { left: 25%; width: 20px; height: 20px; animation: bubble-float-4 22s linear infinite; animation-delay: 12s;
+        position: absolute; background: rgba(255, 255, 255, 0.2); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-5 { left: 85%; width: 35px; height: 35px; animation: bubble-float-1 27s linear infinite; animation-delay: 15s;
+        position: absolute; background: rgba(255, 255, 255, 0.3); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-6 { left: 5%; width: 55px; height: 55px; animation: bubble-float-6 32s linear infinite; animation-delay: 1s;
+        position: absolute; background: rgba(255, 255, 255, 0.4); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-7 { left: 60%; width: 25px; height: 25px; animation: bubble-float-5 20s linear infinite; animation-delay: 18s;
+        position: absolute; background: rgba(255, 255, 255, 0.25); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-8 { left: 95%; width: 15px; height: 15px; animation: bubble-float-4 26s linear infinite; animation-delay: 10s;
+        position: absolute; background: rgba(255, 255, 255, 0.15); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+    .bubble-9 { left: 50%; width: 45px; height: 45px; animation: bubble-float-3 34s linear infinite; animation-delay: 20s;
+        position: absolute; background: rgba(255, 255, 255, 0.4); border-radius: 50%; pointer-events: none; z-index: 0; bottom: -50px; opacity: 0; }
+
+
+    /* --- Hero Content --- */
+    .hero-text { flex:1; min-width:300px; padding:20px; z-index: 1; }
+    .hero-text h1 { font-size:3rem; margin-bottom:15px; color:#FBBF24; line-height:1.2; }
+    .hero-text p.subtitle { font-size:1.4rem; margin-bottom:15px; font-weight:600; color:white; }
+    .hero-text p.mission { font-size:1.1rem; margin-bottom:30px; line-height:1.6; color:#D1D5DB; }
+    
+    .hero-img { 
+        flex:1; min-width:300px; padding:20px 20px 0; display:flex; 
+        justify-content:center; align-items: flex-end; overflow: visible; z-index: 1; 
+    }
+    .student-container { position: relative; max-width: 450px; width: 100%; text-align: center; }
+    .student-container img { 
+        max-width:100%; height:auto; display: block; position: relative; 
+        z-index: 2; filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.2)); 
+    }
+    .student-container::after {
+        content: ''; position: absolute; bottom: 0px; left: 50%; transform: translateX(-50%); 
+        width: 80%; height: 25px; background: rgba(0, 0, 0, 0.3); border-radius: 50%; 
+        filter: blur(15px); z-index: 1; 
+    }
+    
+    /* --- Problem/Challenge Section (New Style) --- */
+    .problem { padding: 60px 20px; text-align: center; background: white; }
+    .problem h2 { font-size: 2.2rem; margin-bottom: 40px; color: #1E3A8A; font-weight: 700; }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .problem-card {
+        padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: left;
+        border-left: 5px solid #FBBF24; background: #FFFBEB; /* Light Yellow */
+        transition: transform 0.3s ease;
+    }
+    .problem-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+    .problem-card h3 { font-size: 1.1rem; margin-bottom: 5px; color: #1E3A8A; font-weight: 600; }
+    .problem-card p { font-size: 0.9rem; color: #4B5563; }
+    .problem-card .icon { color: #FBBF24; margin-bottom: 10px; height: 32px; width: 32px; }
+    
+    /* --- Features Section (Retained style from Code 1) --- */
+    .features { padding:80px 20px; text-align:center; background:#EFF6FF; }
+    .features h2 { font-size:2.5rem; margin-bottom:40px; color: #1E3A8A; }
+    .feature-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; max-width:1200px; margin:0 auto; }
+    .feature-card { 
+        background:white; padding:30px; border-radius:15px; 
+        box-shadow:0 6px 20px rgba(0,0,0,0.1); 
+        transition:0.3s ease, transform 0.3s ease; 
+        text-align: left;
+    }
+    .feature-card:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+    .feature-card h3 { margin-bottom:10px; font-size:1.3rem; color:#1E3A8A; border-bottom: 2px solid #FBBF24; padding-bottom: 5px; }
+    .feature-card p { font-size:1rem; line-height:1.6; color:#374151; }
+
+    /* --- Impact Section (New Style) --- */
+    .impact { background: #1E3A8A; color: white; text-align: center; padding: 60px 20px; }
+    .impact h2 { font-size: 2rem; margin-bottom: 15px; color: #FBBF24; }
+    .impact p.lead { font-size: 1.1rem; max-width: 800px; margin: 0 auto 40px; color: #D1D5DB; }
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .impact-card { background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px; }
+    .impact-card .value { font-size: 2.5rem; font-weight: 700; margin-bottom: 5px; color: white; }
+    .impact-card .description { font-size: 0.9rem; color: #D1D5DB; font-weight: 600; }
+
+
+    /* --- Call to Action Footer (Retained style from Code 1) --- */
+    .cta { background:#1E3A8A; color:white; text-align:center; padding:60px 20px; border-top: 5px solid #FBBF24; }
+    .cta h2 { font-size:2.2rem; margin-bottom:20px; color:#FBBF24; }
+    .cta p { font-size:1.1rem; margin-bottom:30px; color:#D1D5DB; }
+    .cta .btn { background:#FBBF24; color:#1E3A8A; font-size:1.2rem; padding:15px 35px; }
+    .cta .btn:hover { background:#EAB308; transform:scale(1.03); }
+
+    /* --- Responsive --- */
+    @media(max-width:768px){
+        .header { padding: 15px 20px; }
+        .hero { flex-direction:column-reverse; text-align:center; padding-bottom: 40px; }
+        .hero-text h1 { font-size:2.5rem; }
+        .hero-text p.subtitle { font-size:1.2rem; }
+        .hero-text p.mission { font-size:0.95rem; }
+        .features h2, .cta h2, .problem h2 { font-size:2rem; }
+        .nav-links { display: none; }
+        .logo { font-size: 1.3rem; }
+    }
+</style>
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">
+        <img src="logo.png" alt="One Stop Logo"> 
+        One Stop
+    </a>
+    <nav class="nav-links">
+        <a href="#problem">The Challenge</a>
+        <a href="#features">Solution</a>
+        <a href="#impact">Impact</a>
+        <a href="Registration.html" class="btn">Let's Start</a>
+    </nav>
+</header>
+
+<section class="hero">
+    
+    <div class="bubble-element bubble-3"></div>
+    <div class="bubble-element bubble-4"></div>
+    <div class="bubble-element bubble-5"></div>
+    <div class="bubble-element bubble-6"></div>
+    <div class="bubble-element bubble-7"></div>
+    <div class="bubble-element bubble-8"></div>
+    <div class="bubble-element bubble-9"></div>
+    
+    <div class="hero-text">
+        <h1>Stop the Confusion: Map Your Education and Career Future</h1>
+        <p class="subtitle">The only personalized guide for Class 10/12 students and their parents.</p>
+        <p class="mission">Tired of the confusion after Class 12? We bridge the awareness gap by showing you **exactly** what to study, which government colleges are nearby, and what jobs your degree unlocks.</p>
+        
+        <a href="Registration.html" class="btn">Let's Start</a> 
+    </div>
+    <div class="hero-img">
+        <div class="student-container">
+            <img src="students.png" alt="Illustration of a student receiving career guidance" title="Student with transparent background">
+        </div>
+    </div>
+</section>
+
+<section id="problem" class="problem">
+    <h2>The Critical Clarity Gap</h2>
+    <div class="problem-grid">
+        <div class="problem-card">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <h3>What Stream to Choose?</h3>
+            <p>Post Class 10/12 decisions on Arts, Science, or Commerce are often based on herd mentality, not aptitude.</p>
+        </div>
+
+        <div class="problem-card" style="border-left-color: #3B82F6; background: #EFF6FF;">
+            <svg class="icon" style="color: #3B82F6;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <h3>Local College Options?</h3>
+            <p>Lack of organized information on nearby government college programs, eligibility, and facilities.</p>
+        </div>
+
+        <div class="problem-card" style="border-left-color: #10B981; background: #ECFDF5;">
+            <svg class="icon" style="color: #10B981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <h3>Is Graduation Worth It?</h3>
+            <p>Students often prioritize short-term jobs, unaware of the long-term career security and higher studies unlocked by a degree.</p>
+        </div>
+
+        <div class="problem-card" style="border-left-color: #6366F1; background: #EEF2FF;">
+            <svg class="icon" style="color: #6366F1;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"></polyline><polyline points="16 17 22 17 22 11"></polyline></svg>
+            <h3>High Dropouts & Migration</h3>
+            <p>Lack of guidance leads to dropouts or costly migration to private colleges that may not offer better outcomes.</p>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <h2>A Personalized Road Map to Success</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>1. Aptitude & Interest Quiz</h3>
+            <p>Short, scientifically-designed quizzes analyze strengths and personality to recommend the most suitable stream (Science, Arts, Commerce, Vocational).</p>
+        </div>
+        <div class="feature-card">
+            <h3>2. Course-to-Career Path Mapping</h3>
+            <p>Visual, comprehensive charts detailing job sectors, government exams, entrepreneurial routes, and higher education options for every degree (B.A., B.Sc., B.Com, etc.).</p>
+        </div>
+        <div class="feature-card">
+            <h3>3. Nearby Government Colleges</h3>
+            <p>Geo-localized listing of nearby Government Degree Colleges with information on available programs, cut-offs, eligibility, and vital facilities.</p>
+        </div>
+        <div class="feature-card">
+            <h3>4. Personalized Timeline Tracker</h3>
+            <p>Personalized notification system for critical dates: admission deadlines, scholarship application windows, college entrance tests, and counseling schedules.</p>
+        </div>
+        <div class="feature-card">
+            <h3>5. AI-Driven Personalization</h3>
+            <p>An AI engine suggests courses, colleges, and tailored study materials (e-books, skill resources) based on the user's tracked profile and goals.</p>
+        </div>
+        <div class="feature-card">
+            <h3>6. Offline & Collaborative Design</h3>
+            <p>Built as a lightweight, scalable app with offline features for poor internet regions, in collaboration with teachers and education departments.</p>
+        </div>
+    </div>
+</section>
+
+<section id="impact" class="impact">
+    <h2>Measurable, Long-Term Impact</h2>
+    <p class="lead">One Stop is designed to create a foundational shift in educational decision-making at the grassroots level.</p>
+
+    <div class="impact-grid">
+        <div class="impact-card">
+            <p class="value">↑ 25%</p>
+            <p class="description">Improved College Enrollment</p>
+        </div>
+        <div class="impact-card">
+            <p class="value">↓</p>
+            <p class="description">Reduced Academic Dropouts</p>
+        </div>
+        <div class="impact-card">
+            <p class="value">✔️</p>
+            <p class="description">Empowered Academic Decisions</p>
+        </div>
+        <div class="impact-card">
+            <p class="value">⭐</p>
+            <p class="description">Stronger Perception of Govt. Colleges</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta" id="cta">
+    <h2>Ready to make an informed academic decision?</h2>
+    <p>Empower your future. Reduce dropouts. Increase enrollment. Let One Stop be your guide.</p>
+    <a href="Registration.html" class="btn">Take the First Step: Let's Start Now</a>
+</section>
+
+<script>
+// Future JavaScript can go here.
+</script>
+
+</body>
+</html>

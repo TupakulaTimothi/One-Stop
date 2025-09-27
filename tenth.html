@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-10th Career Pathfinder</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide icons for visual flair -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom styles for a modern, animated, and attractive look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+        }
+        .main-container {
+            max-width: 1100px; 
+            width: 100%;
+            background-color: white;
+            padding: 3rem 2rem; 
+            border-radius: 2rem; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); 
+        }
+        /* Style for the card options */
+        .card-option {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+            user-select: none; 
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        /* Hover effect is always active since paths are no longer disabled */
+        .card-option:hover {
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px -5px rgba(20, 184, 166, 0.4); /* Teal shadow */
+            background-color: #f0fdfa; /* Light teal background */
+        }
+        
+        /* Custom class for highlighting suggested paths after a 'Fail' status */
+        .suggested-path {
+             box-shadow: 0 0 0 4px #f87171 !important; /* Ring red-400 */
+             border-color: #ef4444 !important;
+             /* Add subtle pulsing animation for attention */
+             animation: pulse-red 1.5s infinite ease-in-out;
+        }
+
+        /* Keyframe animation for the pulsing effect */
+        @keyframes pulse-red {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); /* Red-500 */
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .text-gradient {
+            background-image: linear-gradient(to right, #0d9488, #06b6d4); /* Teal/Cyan Gradient */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Modal Backdrop */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+        
+        /* Modal Content */
+        .modal-content {
+            background-color: white;
+            border-radius: 1.5rem;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            padding: 2rem;
+        }
+        .modal-open .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Flowchart Styling */
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        /* The connecting line */
+        .flow-step::before {
+            content: "";
+            position: absolute;
+            left: 17px; /* Align with icon center */
+            top: 36px;
+            bottom: -20px;
+            width: 3px;
+            background-color: #38bdf8; /* Sky Blue */
+            z-index: 0;
+        }
+        .flow-step:last-child::before {
+            display: none;
+        }
+        /* The colorful icon circle */
+        .flow-icon-container {
+            z-index: 1;
+            background-color: #e0f2f7; /* Very light cyan */
+            border-radius: 50%;
+            padding: 0.5rem;
+            box-shadow: 0 0 0 4px white;
+            flex-shrink: 0;
+        }
+        .flow-step-content {
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border-left: 5px solid; /* Dynamic color border */
+            width: 100%;
+        }
+
+        /* Custom Scrollbar for Chat Messages */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #a1a1a1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #737373;
+        }
+
+        /* Query Suggestion Box */
+        .query-suggestion-box {
+            position: absolute;
+            bottom: calc(100% + 10px); /* Place above the input area */
+            right: 0;
+            left: 0;
+            z-index: 10;
+            background-color: #fff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .query-suggestion-item {
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            transition: background-color 0.2s;
+        }
+        .query-suggestion-item:hover {
+            background-color: #f0fdfa; /* Light teal hover */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gradient mb-3">
+                10th Grade PathFinder
+            </h1>
+            <h2 class="text-xl font-semibold text-gray-600 pb-2">
+                Explore 12 Education & Career Roadmaps
+            </h2>
+        </header>
+
+        <!-- Eligibility Check Section (Now Score Calculator & Advisor) -->
+        <section id="eligibility-check" class="bg-blue-50 p-6 md:p-8 rounded-xl mb-10 border border-blue-200 shadow-lg">
+            <h3 class="text-2xl font-bold text-blue-800 mb-4 flex items-center">
+                <i data-lucide="calculator" class="w-6 h-6 mr-3"></i> 
+                10th Grade Score & Eligibility Check (Max Marks: 600)
+            </h3>
+            <p class="text-gray-700 mb-6">
+                Enter your Hall Ticket Number and individual subject marks (out of 100 each) to calculate your final status, Percentage, and GPA.
+                <span class="font-semibold text-blue-600">Note: Passing requires 35% overall AND $35$ marks in EACH subject.</span>
+            </p>
+
+            <form id="eligibility-form">
+                <!-- Hall Ticket Input -->
+                <div class="mb-6">
+                    <label for="hallticket-number" class="block text-sm font-medium text-blue-800 mb-1">Hall Ticket / Roll Number</label>
+                    <input type="text" id="hallticket-number" name="hallticket-number" class="w-full p-3 border border-blue-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400" placeholder="e.g., 2510A12345" required>
+                </div>
+
+                <!-- Subject Marks Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="subject-input">
+                        <label for="sub-l1" class="block text-sm font-medium text-gray-700 mb-1">Language 1 (Max 100)</label>
+                        <input type="number" id="sub-l1" name="sub-l1" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <div class="subject-input">
+                        <label for="sub-l2" class="block text-sm font-medium text-gray-700 mb-1">Language 2 (Max 100)</label>
+                        <input type="number" id="sub-l2" name="sub-l2" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <div class="subject-input">
+                        <label for="sub-maths" class="block text-sm font-medium text-gray-700 mb-1">Mathematics (Max 100)</label>
+                        <input type="number" id="sub-maths" name="sub-maths" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <div class="subject-input">
+                        <label for="sub-science" class="block text-sm font-medium text-gray-700 mb-1">Science (Max 100)</label>
+                        <input type="number" id="sub-science" name="sub-science" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <div class="subject-input">
+                        <label for="sub-social" class="block text-sm font-medium text-gray-700 mb-1">Social Studies (Max 100)</label>
+                        <input type="number" id="sub-social" name="sub-social" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <div class="subject-input">
+                        <label for="sub-optional" class="block text-sm font-medium text-gray-700 mb-1">Optional/Skill (Max 100)</label>
+                        <input type="number" id="sub-optional" name="sub-optional" min="0" max="100" class="marks-input w-full p-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-200 shadow-lg">
+                    Calculate Final Score & Status
+                </button>
+            </form>
+            
+            <!-- Dynamic Feedback Message -->
+            <div id="feedback-message" class="mt-8 p-4 text-sm text-gray-600 bg-white rounded-xl border">
+                Enter your marks and click 'Calculate Final Score & Status' to see your Percentage, GPA, and personalized advice here.
+            </div>
+        </section>
+
+        <!-- Pathway Grid Container - Now fully visible from the start -->
+        <div id="pathway-grid-container" class="transition-all duration-500">
+            <p class="text-center text-lg font-semibold text-gray-600 mb-6">Click any card below to see a detailed visualization of the roadmap.</p>
+            
+            <!-- Pathway Grid -->
+            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Cards are generated dynamically in JS -->
+            </section>
+        </div>
+
+        <!-- Helpline and Guidance Support -->
+        <section class="mt-12 p-8 bg-pink-50 rounded-3xl border-4 border-pink-300 shadow-xl">
+            <h3 class="text-3xl font-extrabold text-pink-700 mb-4 flex items-center">
+                <i data-lucide="phone-call" class="w-8 h-8 mr-3 text-pink-600"></i>
+                Emergency & Guidance Helplines
+            </h3>
+            <p class="text-lg text-gray-700 mb-6">
+                If you or a friend need immediate support or further career counseling, please reach out to these national/state-level resources.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Mental Health Support -->
+                <div class="p-5 bg-white rounded-xl shadow-md border-l-4 border-pink-500">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="heart-handshake" class="w-6 h-6 text-pink-500 mr-3"></i>
+                        <span class="text-xl font-bold text-gray-800">Mental Health & Crisis Support</span>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>
+                            <span class="font-semibold text-pink-600">KIRAN Mental Health Helpline (India):</span> 
+                            <a href="tel:18005990019" class="text-blue-600 hover:underline font-mono">1800-599-0019</a> (24/7 Support)
+                        </li>
+                        <li>
+                            <span class="font-semibold text-pink-600">Student Stress Helpline (General):</span> 
+                            <a href="tel:112" class="text-blue-600 hover:underline font-mono">112</a> (Emergency Services, India)
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education & Career Guidance -->
+                <div class="p-5 bg-white rounded-xl shadow-md border-l-4 border-pink-500">
+                    <div class="flex items-center mb-3">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-pink-500 mr-3"></i>
+                        <span class="text-xl font-bold text-gray-800">Education & Career Guidance</span>
+                    </div>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>
+                            <span class="font-semibold text-pink-600">CBSE/State Board Counselling:</span> 
+                            <span class="font-mono">Check official board websites during result season.</span>
+                        </li>
+                        <li>
+                            <span class="font-semibold text-pink-600">National Career Service (NCS):</span> 
+                            <a href="tel:18004251514" class="text-blue-600 hover:underline font-mono">1800-425-1514</a> (Govt. of India Service)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivational Conclusion -->
+        <section class="mt-12 p-8 md:p-12 bg-white rounded-3xl border-4 border-fuchsia-400 shadow-2xl text-center">
+            <h3 class="text-4xl font-extrabold text-fuchsia-700 mb-4">
+                Your Path is More Than a Marksheet
+            </h3>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-6">
+                No matter which road you choose—Science, Skills, or Second Chance—remember what truly defines a perfect life and career:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-4 bg-fuchsia-50 rounded-xl shadow-md transform hover:scale-105 transition duration-300">
+                    <i data-lucide="shield-check" class="w-8 h-8 mx-auto text-fuchsia-600 mb-2"></i>
+                    <p class="text-lg font-bold text-fuchsia-800">Responsibility</p>
+                    <p class="text-sm text-gray-600 mt-1">Own your choices, learn from every stumble, and commit to your growth, every single day.</p>
+                </div>
+                <div class="p-4 bg-fuchsia-50 rounded-xl shadow-md transform hover:scale-105 transition duration-300">
+                    <i data-lucide="users-2" class="w-8 h-8 mx-auto text-fuchsia-600 mb-2"></i>
+                    <p class="text-lg font-bold text-fuchsia-800">Respect</p>
+                    <p class="text-sm text-gray-600 mt-1">Treat every person—your teachers, family, and peers—with kindness. Humility leads to true strength.</p>
+                </div>
+                <div class="p-4 bg-fuchsia-50 rounded-xl shadow-md transform hover:scale-105 transition duration-300">
+                    <i data-lucide="hand-metal" class="w-8 h-8 mx-auto text-fuchsia-600 mb-2"></i>
+                    <p class="text-lg font-bold text-fuchsia-800">Egolessness</p>
+                    <p class="text-sm text-gray-600 mt-1">A mark is just a number. Stay hungry to learn, accept help, and never let pride block your potential.</p>
+                </div>
+            </div>
+            
+            <p class="mt-8 text-2xl font-semibold text-fuchsia-900 border-t pt-4 border-fuchsia-300">
+                **Go build an amazing career and a beautiful character! We believe in you.**
+            </p>
+        </section>
+
+    </div>
+
+    <!-- The Visualization Modal (Hidden by default) -->
+    <div id="path-modal" class="modal-backdrop hidden">
+        <div class="modal-content w-full sm:w-4/5 lg:w-3/5 xl:w-1/2 shadow-2xl">
+            <!-- Header (Color will be set dynamically) -->
+            <div id="modal-header" class="p-4 rounded-t-2xl flex justify-between items-center">
+                <div id="modal-title"></div>
+                <button onclick="closeModal()" class="text-white hover:text-gray-200 transition">
+                    <i data-lucide="x" class="w-7 h-7"></i>
+                </button>
+            </div>
+            
+            <!-- Content Area (The actual visualization) -->
+            <div id="modal-content" class="bg-white rounded-b-2xl">
+                <!-- Content generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbox Interface (NEW FEATURE) -->
+    <div id="ai-chat-container" class="fixed bottom-4 right-4 z-50">
+        <!-- Floating Chat Toggle Button -->
+        <button id="chat-toggle-button" onclick="toggleChat()" class="bg-teal-500 hover:bg-teal-600 text-white p-4 rounded-full shadow-xl transition duration-300 transform hover:scale-105">
+            <i data-lucide="message-square-dots" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Chat Window (Initially hidden) -->
+        <div id="chat-window" class="hidden w-80 md:w-96 bg-white rounded-xl shadow-2xl flex flex-col h-[500px] transition-all duration-300 border border-gray-200 absolute right-0 bottom-20">
+            <!-- Chat Header -->
+            <div class="bg-teal-500 text-white p-4 rounded-t-xl flex justify-between items-center">
+                <span class="font-bold text-lg flex items-center">
+                    <i data-lucide="gem" class="w-5 h-5 mr-2"></i>
+                    Study Buddy AI
+                </span>
+                <button onclick="toggleChat()" class="hover:bg-teal-600 p-1 rounded transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-grow p-4 space-y-4 overflow-y-auto custom-scrollbar">
+                <!-- Initial Welcome Message -->
+                <div class="p-3 bg-teal-50 text-gray-800 rounded-xl rounded-bl-none shadow-sm max-w-[85%] self-start border border-teal-200">
+                    <div class="flex items-start">
+                        <i data-lucide="gem" class="w-5 h-5 text-teal-600 flex-shrink-0 mr-2 mt-1"></i>
+                        <div class="flex-grow">
+                            Hello! I'm your AI Study Buddy. Ask me any small doubt about education, careers, or use the **"Ask for Suggestions"** button below!
+                        </div>
+                    </div>
+                </div>
+                <!-- Messages go here -->
+            </div>
+            <!-- Input Area -->
+            <div class="p-4 border-t border-gray-200 relative">
+                <!-- Query Suggestions Box (New) -->
+                <div id="query-suggestions-box" class="query-suggestion-box hidden">
+                    <div class="p-3 font-semibold text-sm text-teal-700 bg-teal-50 border-b border-teal-200 flex justify-between items-center">
+                        <span id="suggestion-title">Sample Queries (Passed)</span>
+                        <button onclick="toggleQueryListType()" class="text-blue-500 hover:text-blue-700 text-xs font-medium underline">
+                            Toggle Failed Queries
+                        </button>
+                    </div>
+                    <ul id="query-list" class="divide-y divide-gray-100">
+                        <!-- Queries populated by JS -->
+                    </ul>
+                </div>
+
+                <div class="flex flex-col space-y-2">
+                    <!-- Suggestion Toggle Button -->
+                    <button id="suggestion-toggle-button" onclick="toggleQuerySuggestions()" 
+                        class="w-full bg-teal-100 text-teal-700 font-medium py-2 rounded-lg hover:bg-teal-200 transition duration-200 text-sm flex items-center justify-center">
+                        <i data-lucide="lightbulb" class="w-4 h-4 mr-2"></i> 
+                        Ask for Suggestions
+                    </button>
+
+                    <div class="flex">
+                        <input type="text" id="chat-input" placeholder="Ask your question..." 
+                            class="flex-grow p-3 border border-gray-300 rounded-l-lg focus:ring-teal-500 focus:border-teal-500"
+                            oninput="document.getElementById('send-button').disabled = this.value.trim() === ''"
+                            onkeypress="if(event.key === 'Enter') sendMessage()">
+                        <button id="send-button" onclick="sendMessage()" class="bg-teal-500 text-white p-3 rounded-r-lg hover:bg-teal-600 transition duration-200" disabled>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div id="loading-indicator" class="text-xs text-gray-500 mt-1 hidden">
+                        <i data-lucide="loader-2" class="w-3 h-3 inline animate-spin mr-1"></i> Thinking...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure for all 12 pathways (omitted for brevity, assume it is here)
+        const pathways = [
+            { 
+                id: 'intermediate', title: '1. Intermediate (11th & 12th)', icon: 'school', color: 'indigo', 
+                subtitle: 'Academic Foundation for Degree',
+                details: {
+                    duration: '2 Years (Class 11 & 12)',
+                    eligibility: '10th Pass (High score required for competitive streams like MPC/BiPC).',
+                    entry: 'Enrollment in Junior College / School after state/board counselling.',
+                    streams: [
+                        { name: 'MPC', focus: 'Maths, Physics, Chemistry', outcomes: 'Engineering (B.Tech, B.E.), Architecture (B.Arch), Defence (NDA), Pure Sciences (B.Sc, Research)' },
+                        { name: 'BiPC', focus: 'Biology, Physics, Chemistry', outcomes: 'Medicine (MBBS, BDS, BAMS), B.Pharmacy, B.Sc Nursing, Physiotherapy, Veterinary, Agriculture' },
+                        { name: 'MEC', focus: 'Maths, Economics, Commerce', outcomes: 'B.Com, BBA, CA, CS, CMA Foundation, Economics, Statistics, Data Analytics' },
+                        { name: 'CEC', focus: 'Civics, Economics, Commerce', outcomes: 'Law (LLB), B.Com, BBA, Banking, Civil Services, Government Jobs' },
+                        { name: 'HEC', focus: 'History, Economics, Civics', outcomes: 'Arts, Humanities, Law, Journalism, Civil Services, Teaching' },
+                    ],
+                    outcome: 'Prepares you for highly competitive entrance exams (JEE, NEET, CLAT) leading to high-level degrees and professional careers.'
+                }
+            },
+            { 
+                id: 'polytechnic', title: '2. Polytechnic / Diploma', icon: 'graduation-cap', color: 'cyan', 
+                subtitle: 'Technical Diploma & Direct Job/Lateral Entry',
+                details: {
+                    duration: '3 Years (Full-time Diploma)',
+                    eligibility: '10th Pass + State-level CET (e.g., POLYCET, JEECUP). Score determines college quality.',
+                    entry: 'Entrance exam and counseling process.',
+                    streams: [
+                        { name: 'Key Fields', focus: 'Mechanical, Electrical, Civil, Computer Science, Automobile, Electronics, Architecture, Pharmacy.' }
+                    ],
+                    outcome: 'Immediate entry into junior engineering jobs (Technician, Junior Engineer, Supervisor). Primary path for higher studies is **Lateral Entry** (direct entry into the 2nd year) of a B.Tech/B.E. degree.'
+                }
+            },
+            { 
+                id: 'iti', title: '3. ITI (Industrial Training)', icon: 'wrench', color: 'amber', 
+                subtitle: 'Skill Certification for Immediate Work',
+                details: {
+                    duration: '6 Months – 2 Years (Trade dependent)',
+                    eligibility: '10th Pass or 8th Pass (varies by trade).',
+                    entry: 'Direct enrollment in Government/Private ITI.',
+                    streams: [
+                        { name: 'Trades', focus: 'Electrician, Fitter, Welder, Plumber, Machinist, Diesel Mechanic, COPA (Computer Operator & Programming Assistant).' }
+                    ],
+                    outcome: 'Quick job opportunities as a Skilled Technician in Railways, Govt. PSUs, Private industries, or self-employment. Can later pursue Apprenticeship + Diploma/B.Tech (Lateral Entry).'
+                }
+            },
+            { 
+                id: 'vocational', title: '4. Vocational Courses', icon: 'briefcase', color: 'emerald', 
+                subtitle: 'Job-Specific Skill Focus',
+                details: {
+                    duration: '6 Months – 3 Years (Diploma/Certificate)',
+                    eligibility: '10th Pass (focus on practical skills over academic marks).',
+                    entry: 'Vocational training institutes or Govt. skill programs.',
+                    streams: [
+                        { name: 'Examples', focus: 'Fashion Designing, Interior Designing, Hotel Management, Travel & Tourism, Graphic Design, Animation, Multimedia, Retail Management.' }
+                    ],
+                    outcome: 'Specialized skill acquisition leading to a niche job in the service or creative industries. Higher degrees include BHM, B.Des, or B.Voc.'
+                }
+            },
+            { 
+                id: 'paramedical', title: '5. Paramedical Courses', icon: 'stethoscope', color: 'red', 
+                subtitle: 'Entry into the Healthcare Sector',
+                details: {
+                    duration: '1 – 3 Years (Certificate/Diploma)',
+                    eligibility: '10th Pass (Science background is helpful).',
+                    entry: 'Enrollment in certified paramedical institutions.',
+                    streams: [
+                        { name: 'After 10th', focus: 'Diploma in Medical Lab Technician (DMLT), X-Ray Technician, Dialysis Technician, Nursing Assistant.' },
+                        { name: 'After 12th BiPC', focus: 'B.Sc Nursing, BPT (Physiotherapy), B.Pharm, BMLT, BOT (Full degree options).' }
+                    ],
+                    outcome: 'Stable career as a Healthcare Professional, working in hospitals, clinics, diagnostic labs, or specialized health centers.'
+                }
+            },
+            { 
+                id: 'professional', title: '6. Professional Courses (CA/CS/CMA)', icon: 'banknote', color: 'teal', 
+                subtitle: 'Chartered & Corporate Careers',
+                details: {
+                    duration: '5+ Years (Long-term commitment)',
+                    eligibility: '10th Pass (Eligible to register for Foundation level). Dedication is key.',
+                    entry: 'Registration through professional institutes (ICAI, ICSI, ICMAI).',
+                    streams: [
+                        { name: 'Core Options', focus: 'CA (Chartered Accountancy) Foundation, CS (Company Secretary) Foundation, CMA (Cost & Management Accountant) Foundation.' }
+                    ],
+                    outcome: 'Highly respected, high-paying career as an Auditor, Financial Officer, or Corporate Governance Expert after clearing Foundation → Intermediate → Final stages.'
+                }
+            },
+            { 
+                id: 'skill-dev', title: '7. Skill Development Programs', icon: 'sparkles', color: 'purple', 
+                subtitle: 'Quick & Practical Training',
+                details: {
+                    duration: 'Short term (3 – 12 months)',
+                    eligibility: 'Basic literacy. Focus is on acquiring a marketable skill.',
+                    entry: 'Government programs (PMKVY) or Private institutes (e.g., coding bootcamps).',
+                    streams: [
+                        { name: 'Examples', focus: 'Digital Marketing, SEO, Programming (Python, Web Development), Data Entry, Tally ERP, Mobile Repair.' }
+                    ],
+                    outcome: 'Increases immediate employability, allowing for small business creation, freelancing, or job roles in the growing skilled sector.'
+                }
+            },
+            { 
+                id: 'armed-forces', title: '8. Defence/Armed Forces', icon: 'sword', color: 'gray', 
+                subtitle: 'Defence & Security Services',
+                details: {
+                    duration: 'Varies by entry level',
+                    eligibility: '10th Pass (Specific height/weight/medical criteria).',
+                    entry: 'Recruitment rallies/notifications for Soldier GD (General Duty) or Tradesmen.',
+                    streams: [
+                        { name: 'After 10th Entry', focus: 'Indian Army Soldier (GD, Tradesmen), Paramilitary Forces (Constable/GD roles in BSF, CRPF, etc.).' },
+                        { name: 'Officer Path', focus: 'After 12th MPC, pursue NDA (National Defence Academy) for officer roles.' }
+                    ],
+                    outcome: 'Guaranteed government job with high discipline, stability, and benefits, with future promotion opportunities.'
+                }
+            },
+            { 
+                id: 'creative', title: '9. Arts & Creative Fields', icon: 'palette', color: 'pink', 
+                subtitle: 'Media, Performance, & Design',
+                details: {
+                    duration: '1 – 3 Years (Diploma/Certificate)',
+                    eligibility: '10th Pass (Focus on talent and portfolio).',
+                    entry: 'Diploma/Certificate courses in specialized academies.',
+                    streams: [
+                        { name: 'Examples', focus: 'Diploma/Certificate in Fine Arts (Painting, Sculpture), Music, Dance, Acting, Photography, Film Direction.' }
+                    ],
+                    outcome: 'Career as a professional Artist, Performer, Designer, or Filmmaker. Success relies heavily on portfolio building and networking.'
+                }
+            },
+            { 
+                id: 'open-schooling', title: '10. Open Schooling / Distance Education', icon: 'book-open', color: 'blue', 
+                subtitle: 'Flexible Learning (NIOS/State Open)',
+                details: {
+                    duration: 'Variable (Self-paced, typically 2 years)',
+                    eligibility: 'No formal requirements. Crucial for working students or those clearing backlogs.',
+                    entry: 'Enrollment with NIOS (National Institute of Open Schooling) or State Open Schools.',
+                    streams: [
+                        { name: 'Core Purpose', focus: 'Complete 12th (Arts, Commerce, Science) via open schooling, which has the same validity as regular boards.' }
+                    ],
+                    outcome: 'Obtain a valid 12th certificate while simultaneously pursuing a job or skill program. Keeps all doors open for college, jobs, and government exams.'
+                }
+            },
+            { 
+                id: 'direct-job', title: '11. Direct Job + Study Later', icon: 'hard-hat', color: 'rose', 
+                subtitle: 'Immediate Employment & Apprenticeship',
+                details: {
+                    duration: 'Ongoing',
+                    eligibility: 'Varies by employer (Age 16+ often required). Marks not relevant.',
+                    entry: 'Apply directly to companies or through apprenticeship schemes.',
+                    streams: [
+                        { name: 'Job Examples', focus: 'Retail/Sales Assistant, Data Entry Clerk, Delivery Rider, Factory Worker, Call Center.' }
+                    ],
+                    outcome: 'Immediate income and work experience. Highly recommended to pursue this in parallel with **Open Schooling (10)** to ensure future career growth.'
+                }
+            },
+            // UPDATED PATHWAY 12 FOR FAILED STUDENTS - Streams now include icons for better visualization
+            { 
+                id: 'fail-options', 
+                title: '12. Pathways if you FAIL 10th', 
+                icon: 'target', 
+                color: 'orange', 
+                subtitle: 'Re-entry, Skills, and Work Experience',
+                details: {
+                    duration: '6 Months - 2 Years (Immediate Action)',
+                    eligibility: 'Designed for 10th failed students. Focus on resilience and skill acquisition.',
+                    entry: 'Direct enrollment into NIOS, ITI, or Skill Centres.',
+                    streams: [
+                        // Added 'icon' field to streams for Path 12 for dynamic modal rendering
+                        { name: '1️⃣ Reappear/Repeat (NIOS)', icon: 'refresh-cw', focus: 'Same School/Board Supplementary or **NIOS/State Open Schools**.', outcomes: 'Best long-term option to gain 10th certificate and continue Intermediate/Diploma.' },
+                        { name: '2️⃣ Direct Skill Courses', icon: 'zap', focus: 'Tailoring, Beautician, Carpentry, Computer Basics, Mobile Repair, Digital Skills (Graphic Design).', outcomes: 'Immediate work/freelancing and self-employment.' },
+                        { name: '3️⃣ ITI (Limited Trades)', icon: 'wrench', focus: 'Trades requiring 8th pass or less (Welder, Carpenter, Plumber, Wireman, Mason).', outcomes: 'Quick entry into technical job opportunities.' },
+                        { name: '4️⃣ Apprenticeships/Jobs', icon: 'briefcase', focus: 'Small workshops, mechanic garages, hotels, catering, delivery jobs.', outcomes: 'Gain work experience and money while learning on the job.' },
+                        { name: '5️⃣ Open Schooling (Later Education)', icon: 'book-open', focus: 'Enroll directly for 10th equivalent, then 12th equivalent.', outcomes: 'Keeps the academic career alive alongside work/skills.' },
+                        { name: '6️⃣ Entrepreneurship (Small Businesses)', icon: 'lightbulb', focus: 'Start small businesses like street food, bakery, repair shop, online reselling.', outcomes: 'Be your own boss after gaining the necessary practical skills.' }
+                    ],
+                    outcome: 'This path focuses on immediate skill acquisition, income generation, and simultaneously clearing the 10th equivalent to keep future academic doors open. Failure is a learning experience!'
+                }
+            }
+        ];
+
+        // --- QUERY DATA (NEW) ---
+        const passedQueries = [
+            "Which stream is better for me: Intermediate (11th/12th) or Polytechnic/Diploma?",
+            "What are the best short-term courses to learn alongside my 11th/12th studies?",
+            "What are the career options and exams if I choose the MPC stream?",
+            "Can I get a good job right after completing ITI, or should I definitely pursue higher education?",
+            "I am interested in coding but not great at Maths. What are my options after 10th?",
+            "What is the scope of Food Preparation / Hotel Management / Culinary Arts in India?",
+            "How can I prepare for government jobs after 10th?",
+            "How do I know what my talent and true interest are for a career choice?"
+        ];
+
+        const failedQueries = [
+            "What is NIOS (Open Schooling) and how can I complete my 10th through it?",
+            "Is there any way to directly join a skill course like mobile repairing without passing 10th?",
+            "Can I still get an apprenticeship or basic job if I failed 10th?",
+            "My parents are very upset about my results. How do I convince them I still have a future?",
+            "Will failing in 10th grade spoil my entire career?",
+            "What is better for me: Reattempting the 10th exam or directly learning a professional trade skill?",
+            "What types of jobs or small businesses can I start without a 10th certificate?",
+            "If I pass 10th later through Open School, will the certificate be valid for college admission?"
+        ];
+        
+        // State for query list
+        let isShowingPassedQueries = true;
+
+        /** Helper function to create all Lucide icons on the page. */
+        function renderIcons() {
+             if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // --- CHATBOT LOGIC START ---
+        const apiKey = ""; 
+        const apiUrlBase = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent";
+        
+        // FIX: Construct the URL conditionally. If apiKey is empty, we omit the ?key= parameter, 
+        // relying on the environment to provide the Authorization header.
+        const apiUrl = apiKey ? `${apiUrlBase}?key=${apiKey}` : apiUrlBase;
+        
+        const chatWindow = document.getElementById('chat-window');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const querySuggestionsBox = document.getElementById('query-suggestions-box');
+        const queryList = document.getElementById('query-list');
+        const suggestionTitle = document.getElementById('suggestion-title');
+        
+        /** Toggles the visibility of the chat window. */
+        function toggleChat() {
+            chatWindow.classList.toggle('hidden');
+            // Re-render icons when the chat opens
+            if (!chatWindow.classList.contains('hidden')) {
+                renderIcons();
+                chatInput.focus();
+            }
+        }
+
+        /** Toggles the visibility of the query suggestions box. */
+        function toggleQuerySuggestions() {
+            querySuggestionsBox.classList.toggle('hidden');
+            if (!querySuggestionsBox.classList.contains('hidden')) {
+                 // Initialize with Passed queries when opened
+                displayPassedQueries();
+            }
+        }
+
+        /** Toggles between Passed and Failed query lists */
+        function toggleQueryListType() {
+            isShowingPassedQueries = !isShowingPassedQueries;
+            if (isShowingPassedQueries) {
+                displayPassedQueries();
+            } else {
+                displayFailedQueries();
+            }
+        }
+
+        /** Populates the query box with queries for passed students. */
+        function displayPassedQueries() {
+            suggestionTitle.textContent = "Sample Queries (Passed Students)";
+            const toggleButton = querySuggestionsBox.querySelector('button');
+            toggleButton.textContent = "Show Failed Queries";
+            populateQueryList(passedQueries);
+        }
+
+        /** Populates the query box with queries for failed students. */
+        function displayFailedQueries() {
+            suggestionTitle.textContent = "Sample Queries (Failed Students)";
+            const toggleButton = querySuggestionsBox.querySelector('button');
+            toggleButton.textContent = "Show Passed Queries";
+            populateQueryList(failedQueries);
+        }
+        
+        /** Internal function to render the query list items. */
+        function populateQueryList(queries) {
+            queryList.innerHTML = '';
+            queries.forEach(query => {
+                const li = document.createElement('li');
+                li.className = 'query-suggestion-item text-sm text-gray-700 hover:bg-teal-50';
+                li.textContent = query;
+                li.onclick = () => {
+                    chatInput.value = query; // Set the input field
+                    chatInput.focus();       // Focus the input
+                    sendButton.disabled = false; // Enable send button
+                    toggleQuerySuggestions(); // Hide the suggestions box
+                };
+                queryList.appendChild(li);
+            });
+        }
+        
+        /** Appends a message to the chat history. */
+        function appendMessage(sender, text, isError = false) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('p-3', 'rounded-xl', 'shadow-sm', 'max-w-[85%]');
+
+            if (sender === 'user') {
+                // User messages are on the right, light teal background
+                messageElement.classList.add('bg-teal-100', 'text-teal-800', 'rounded-tr-sm', 'ml-auto');
+            } else if (sender === 'ai') {
+                // AI messages are on the left, very light teal background with border, no bottom-left rounding (tail)
+                messageElement.classList.add('bg-teal-50', 'text-gray-800', 'rounded-bl-none', 'self-start', 'border', 'border-teal-200');
+                
+                if (isError) {
+                    messageElement.classList.add('bg-red-100', 'text-red-700', 'border-red-200');
+                    text = '❌ **Error:** ' + text;
+                }
+                
+                // Convert markdown to HTML (basic implementation)
+                text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+                // Prepend the AI icon for clear identification
+                text = `
+                    <div class="flex items-start">
+                        <i data-lucide="gem" class="w-5 h-5 text-teal-600 flex-shrink-0 mr-2 mt-1"></i>
+                        <div class="flex-grow">${text}</div>
+                    </div>
+                `;
+            }
+
+            messageElement.innerHTML = text;
+            chatMessages.appendChild(messageElement);
+            
+            // Render icons immediately after injecting HTML to ensure the new icon displays
+            if (sender === 'ai') {
+                renderIcons();
+            }
+
+            // Scroll to the latest message
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return messageElement;
+        }
+
+        /** Main function to handle user message and call the API. */
+        function sendMessage() {
+            const userQuery = chatInput.value.trim();
+            if (userQuery === '') return;
+
+            // 1. Display user message
+            appendMessage('user', userQuery);
+            chatInput.value = ''; // Clear input
+            sendButton.disabled = true;
+
+            // 2. Show loading indicator and render its icon
+            loadingIndicator.classList.remove('hidden');
+            renderIcons();
+
+            // 3. Call API
+            callGeminiAPI(userQuery);
+        }
+
+        /** Calls the Gemini API with exponential backoff for resilience. */
+        async function callGeminiAPI(userQuery, retryCount = 0) {
+            const systemPrompt = "You are an encouraging and knowledgeable AI study buddy. You provide concise, factual, and helpful guidance on 10th grade career paths, education, and general study doubts. Always use Google Search grounding for external or timely queries.";
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }], // Use Google Search for grounding
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.status === 429 && retryCount < 5) { // Too many requests
+                    const delay = Math.pow(2, retryCount) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return callGeminiAPI(userQuery, retryCount + 1);
+                }
+
+                if (!response.ok) {
+                    // Check for common authorization/permission errors (401 is unauthorized, 403 is forbidden)
+                    if (response.status === 401 || response.status === 403) {
+                         console.error(`Gemini API Authorization Error: Status ${response.status}. This usually indicates an issue with the API key or permissions.`);
+                         throw new Error(`Authorization Error (Status ${response.status})`);
+                    }
+                    throw new Error(`API call failed with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                let aiText = "Sorry, I encountered an issue. Please try asking again.";
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    aiText = candidate.content.parts[0].text;
+                }
+                
+                // Extract and append sources (optional but good practice for grounded answers)
+                const groundingMetadata = candidate?.groundingMetadata;
+                if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                    const sources = groundingMetadata.groundingAttributions
+                        .map(attr => attr.web?.title || attr.web?.uri)
+                        .filter(s => s)
+                        .slice(0, 3); // Limit to 3 sources
+                    
+                    if (sources.length > 0) {
+                        aiText += `<br><br><span class="text-xs text-gray-500 italic">Sources: ${sources.join(', ')}</span>`;
+                    }
+                }
+                
+                appendMessage('ai', aiText);
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                
+                let userErrorMessage = "I apologize, but I couldn't connect to the clarification service right now. Please check your connection or try again later.";
+                
+                if (error.message.includes("Authorization Error (Status 401)") || error.message.includes("Authorization Error (Status 403)")) {
+                     userErrorMessage = "I can't access the AI service right now due to a connection or Authorization Issue (Status 401). This often means the API key is not valid or was not automatically provided by the platform. Please check the console for details or refresh the page.";
+                } else if (error.message.includes("API call failed")) {
+                     userErrorMessage = `The AI service returned an unexpected error. Please try again.`;
+                }
+
+                appendMessage('ai', userErrorMessage, true);
+            } finally {
+                // Hide loading indicator and re-enable input
+                loadingIndicator.classList.add('hidden');
+                sendButton.disabled = chatInput.value.trim() === '';
+                renderIcons(); 
+            }
+        }
+
+        // --- CAREER PATHFINDER LOGIC (Retained for completeness) ---
+
+        /** Function to generate the cards dynamically. */
+        function generateCards() {
+            const grid = document.querySelector('section.grid');
+            let html = '';
+            
+            const colorMap = {
+                'indigo': 'text-indigo-600 border-indigo-200', 'cyan': 'text-cyan-600 border-cyan-200',
+                'amber': 'text-amber-600 border-amber-200', 'emerald': 'text-emerald-600 border-emerald-200',
+                'red': 'text-red-600 border-red-200', 'teal': 'text-teal-600 border-teal-200',
+                'purple': 'text-purple-600 border-purple-200', 'gray': 'text-gray-600 border-gray-200',
+                'pink': 'text-pink-600 border-pink-200', 'blue': 'text-blue-600 border-blue-200',
+                'rose': 'text-rose-600 border-rose-200', 'orange': 'text-orange-600 border-orange-200', 
+            };
+
+            pathways.forEach(path => {
+                const classNames = colorMap[path.color] || 'text-gray-600 border-gray-200';
+                html += `
+                    <div id="card-${path.id}" class="card-option p-4 border-2 rounded-xl bg-white shadow-lg ${classNames}" 
+                         onclick="openModal('${path.id}')">
+                        <i data-lucide="${path.icon}" class="w-8 h-8 md:w-10 md:h-10 mx-auto ${classNames.split(' ')[0]} mb-3"></i>
+                        <h4 class="text-sm md:text-lg font-bold text-gray-800 mb-1">${path.title}</h4>
+                        <p class="text-xs text-gray-500 font-medium">${path.subtitle}</p>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        /** Function to build and open the modal visualization. */
+        function openModal(pathId) {
+            const path = pathways.find(p => p.id === pathId);
+            if (!path) return;
+
+            const modal = document.getElementById('path-modal');
+            const titleEl = document.getElementById('modal-title');
+            const contentEl = document.getElementById('modal-content');
+            
+            const colorClasses = {
+                'indigo': 'bg-indigo-600 border-indigo-500', 'cyan': 'bg-cyan-600 border-cyan-500', 'amber': 'bg-amber-600 border-amber-500', 
+                'emerald': 'bg-emerald-600 border-emerald-500', 'red': 'bg-red-600 border-red-500', 'teal': 'bg-teal-600 border-teal-500', 
+                'purple': 'bg-purple-600 border-purple-500', 'gray': 'bg-gray-600 border-gray-500', 'pink': 'bg-pink-600 border-pink-500',
+                'blue': 'bg-blue-600 border-blue-500', 'rose': 'bg-rose-600 border-rose-500', 'orange': 'bg-orange-600 border-orange-500', 
+            };
+            const iconColor = colorClasses[path.color] || 'bg-gray-600 border-gray-500';
+            const dynamicBorderColor = iconColor.split(' ')[1].replace('bg', 'border'); // e.g., border-indigo-500
+            const dynamicTextColor = iconColor.split(' ')[1].replace('bg', 'text'); // e.g., text-indigo-500
+            
+            // 1. Set Modal Title and Icon
+            titleEl.innerHTML = `
+                <div class="flex items-center text-white">
+                    <i data-lucide="${path.icon}" class="w-8 h-8 mr-3"></i>
+                    <span class="text-3xl font-bold">${path.title}</span>
+                </div>
+            `;
+            document.getElementById('modal-header').className = `sticky top-0 p-4 rounded-t-2xl ${iconColor.split(' ')[0]} ${iconColor.split(' ')[1]} shadow-xl`;
+            
+            // 2. Build Modal Content (The Visualization)
+            
+            // Determine how to render streams: special case for Path 12 (fail-options) to use icons
+            const isFailurePath = path.id === 'fail-options';
+            let streamListHTML = path.details.streams.map(stream => {
+                if (isFailurePath) {
+                    return `
+                        <li class="flex items-start p-3 bg-white rounded-lg shadow-sm border border-gray-200">
+                            <i data-lucide="${stream.icon}" class="w-5 h-5 ${dynamicTextColor} flex-shrink-0 mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-bold ${dynamicTextColor} block text-base">${stream.name}:</span> 
+                                <p class="text-gray-700 text-sm">
+                                    <span class="font-medium text-gray-600">Focus:</span> ${stream.focus}<br>
+                                    <span class="font-medium text-gray-600">Outcomes:</span> ${stream.outcomes}
+                                </p>
+                            </div>
+                        </li>
+                    `;
+                } else {
+                    return `
+                        <li class="p-3 bg-white rounded-lg shadow-sm border border-gray-200">
+                            <span class="font-bold ${dynamicTextColor} block mb-1 text-base">${stream.name}:</span> 
+                            <p class="text-gray-700 text-sm">
+                                <span class="font-medium text-gray-600">Focus:</span> ${stream.focus}<br>
+                                <span class="font-medium text-gray-600">Outcomes:</span> ${stream.outcomes}
+                            </p>
+                        </li>
+                    `;
+                }
+            }).join('');
+
+
+            let contentHTML = `
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2 ${dynamicTextColor}">The Detailed Roadmap Flow</h3>
+                    
+                    <!-- Step 1: Duration -->
+                    <div class="flow-step">
+                        <div class="flow-icon-container">
+                            <i data-lucide="clock" class="w-6 h-6 ${dynamicTextColor}"></i>
+                        </div>
+                        <div class="ml-4 flow-step-content bg-gray-50 ${dynamicBorderColor}">
+                            <p class="font-semibold text-lg text-gray-800">Duration</p>
+                            <p class="text-gray-600 font-bold">${path.details.duration}</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Entry / Eligibility -->
+                    <div class="flow-step">
+                        <div class="flow-icon-container">
+                            <i data-lucide="door-open" class="w-6 h-6 ${dynamicTextColor}"></i>
+                        </div>
+                        <div class="ml-4 flow-step-content bg-gray-50 ${dynamicBorderColor}">
+                            <p class="font-semibold text-lg text-gray-800">Entry Requirements</p>
+                            <p class="text-gray-600">
+                                <span class="font-semibold ${dynamicTextColor}">Eligibility:</span> ${path.details.eligibility}<br>
+                                <span class="font-semibold ${dynamicTextColor}">How to Join:</span> ${path.details.entry || 'Direct Enrollment / Entrance Exam'}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Core Focus / Streams (Uses custom rendering for Path 12) -->
+                    <div class="flow-step">
+                        <div class="flow-icon-container">
+                            <i data-lucide="layers" class="w-6 h-6 ${dynamicTextColor}"></i>
+                        </div>
+                        <div class="ml-4 flow-step-content bg-gray-50 ${dynamicBorderColor}">
+                            <p class="font-semibold text-lg text-gray-800">Core Streams & Progression</p>
+                            <ul class="list-none space-y-3 pl-2 mt-2">
+                                ${streamListHTML}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Final Outcome -->
+                    <div class="flow-step">
+                        <div class="flow-icon-container">
+                            <i data-lucide="rocket" class="w-6 h-6 ${dynamicTextColor}"></i>
+                        </div>
+                        <div class="ml-4 flow-step-content ${dynamicBorderColor} bg-green-50">
+                            <p class="font-semibold text-lg text-gray-800">The Final Career Stage</p>
+                            <p class="text-gray-700 font-medium">${path.details.outcome}</p>
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div class="mt-8 p-4 text-sm bg-blue-50 border-l-4 border-blue-400 text-blue-700 rounded-lg">
+                        <span class="font-bold">Important:</span> Career success in all these paths depends on your 
+                        **performance** and **continuous skill upgrades**. Choose the path that matches your true **interest**!
+                    </div>
+                </div>
+            `;
+
+            contentEl.innerHTML = contentHTML;
+            
+            // 3. Show Modal
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.add('modal-open'), 10);
+            
+            // Re-render Lucide icons inside the modal
+            renderIcons();
+        }
+
+        /** Function to close the modal. */
+        function closeModal() {
+            const modal = document.getElementById('path-modal');
+            modal.classList.remove('modal-open');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        /** Function to calculate Percentage and GPA. */
+        function handleEligibilityCheck(event) {
+            event.preventDefault();
+            
+            const PASS_PERCENTAGE = 35;
+            const MAX_MARKS_PER_SUBJECT = 100;
+            const TOTAL_MAX_MARKS = 600;
+            const SUBJECT_PASS_MARK = MAX_MARKS_PER_SUBJECT * (PASS_PERCENTAGE / 100); // 35 marks
+
+            const feedbackMessage = document.getElementById('feedback-message');
+            
+            // 1. Collect Hall Ticket and Marks
+            const hallTicket = document.getElementById('hallticket-number').value.trim();
+            const marksInputs = document.querySelectorAll('.marks-input');
+            let totalObtainedMarks = 0;
+            let subjectsFailed = 0;
+            let valid = true;
+            
+            // Reset card styles and error indicators
+            document.querySelectorAll('.card-option').forEach(card => {
+                card.classList.remove('suggested-path');
+            });
+            document.querySelectorAll('.marks-input').forEach(input => {
+                input.classList.remove('border-red-500', 'bg-red-50');
+            });
+            
+            // 2. Validate and Process Subject Marks
+            marksInputs.forEach(input => {
+                const marks = parseInt(input.value);
+                
+                if (isNaN(marks) || marks < 0 || marks > MAX_MARKS_PER_SUBJECT) {
+                    valid = false;
+                    input.classList.add('border-red-500', 'bg-red-50');
+                } else {
+                    totalObtainedMarks += marks;
+                    
+                    // Check individual subject pass condition
+                    if (marks < SUBJECT_PASS_MARK) {
+                        subjectsFailed++;
+                        input.classList.add('border-red-500', 'bg-red-50');
+                    }
+                }
+            });
+
+            if (!valid || hallTicket === "") {
+                feedbackMessage.innerHTML = "❌ **Invalid Input:** Please ensure the Hall Ticket is entered and all subject marks are valid (0 to 100). Marks highlighted in red may be invalid or below the passing mark of 35.";
+                feedbackMessage.className = 'mt-8 p-4 bg-red-100 text-red-700 rounded-xl border border-red-200';
+                return;
+            }
+
+            // 3. Overall Calculations
+            const percentage = (totalObtainedMarks / TOTAL_MAX_MARKS) * 100;
+            // Simplified conversion: GPA on a 10-point scale (common heuristic: percentage / 9.5)
+            const gpaRaw = (percentage / 9.5);
+            const gpa = Math.min(10.0, gpaRaw).toFixed(2); 
+
+            // 4. Final Pass/Fail Determination
+            const isPassedOverall = percentage >= PASS_PERCENTAGE; 
+            const isPassedInAllSubjects = subjectsFailed === 0;
+            
+            // Combined condition: Must pass overall AND in every subject
+            const isPassed = isPassedOverall && isPassedInAllSubjects; 
+            
+            let message = '';
+            
+            // --- Feedback Message Generation ---
+            
+            // Score Display Block (Always show this)
+            const scoreBlock = `
+                <div class="mt-3 grid grid-cols-3 gap-4 text-center">
+                    <div class="p-3 bg-white rounded-lg border shadow-md">
+                        <span class="block text-xs font-medium text-gray-500">Hall Ticket No.</span>
+                        <span class="block text-xl font-extrabold text-blue-600 break-all">${hallTicket}</span>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border shadow-md">
+                        <span class="block text-xs font-medium text-gray-500">Total Percentage</span>
+                        <span class="block text-2xl font-extrabold text-teal-600">${percentage.toFixed(2)}%</span>
+                    </div>
+                    <div class="p-3 bg-white rounded-lg border shadow-md">
+                        <span class="block text-xs font-medium text-gray-500">Approx. GPA (10-point)</span>
+                        <span class="block text-2xl font-extrabold text-teal-600">${gpa}</span>
+                    </div>
+                </div>
+            `;
+
+
+            if (isPassed) {
+                let statusMsg = 'You have successfully passed your 10th grade.';
+                if (percentage >= 90) statusMsg = 'Your exceptional academic performance opens up all competitive paths.';
+                else if (percentage >= 75) statusMsg = 'Your strong score provides solid eligibility for most academic streams.';
+                else if (percentage >= 50) statusMsg = 'A good score that makes you eligible for Intermediate, Polytechnic, and skill paths.';
+
+                message = `
+                    <p class="font-bold text-lg text-green-800">✅ FINAL STATUS: PASS! ${statusMsg}</p>
+                    ${scoreBlock}
+                    <p class="mt-4 text-sm text-gray-600">Congratulations! Explore the detailed roadmaps below to find your perfect fit.</p>
+                `;
+                feedbackMessage.className = 'mt-8 p-4 bg-green-50 text-green-700 rounded-xl border border-green-200';
+                
+            } else { // Failed / Compartment
+                
+                // Highlight suggested paths for students who failed
+                const suggestedPaths = ['iti', 'vocational', 'open-schooling', 'direct-job', 'fail-options']; 
+                suggestedPaths.forEach(id => {
+                    const card = document.getElementById(`card-${id}`);
+                    if (card) {
+                        // Apply 'suggested-path' class, which includes the new pulse animation
+                        card.classList.add('suggested-path');
+                    }
+                });
+                
+                let failReason = subjectsFailed > 0 
+                    ? `You failed in ${subjectsFailed} subject${subjectsFailed > 1 ? 's' : ''} (required 35 marks in each).`
+                    : 'Your total percentage is below the minimum required 35%.';
+
+                message = `
+                    <p class="font-bold text-lg text-red-800">❌ FINAL STATUS: FAIL / COMPARTMENT</p>
+                    ${scoreBlock}
+                    <p class="mt-4 text-md text-red-700 font-medium">Reason: ${failReason} </p>
+                    <p class="mt-2 text-sm text-red-700">
+                        It's okay! Many successful people have faced setbacks. We strongly advise you to check **Path 12 (pulsing red border)** immediately. 
+                        This path details options like re-appearing (NIOS), gaining immediate job skills (ITI/Vocational), and starting work while you study later.
+                    </p>
+                `;
+                feedbackMessage.className = 'mt-8 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200';
+            }
+            
+            feedbackMessage.innerHTML = message;
+            
+            // Re-render Lucide icons inside the feedback message if new ones were added (like the calculator icon)
+            renderIcons();
+        }
+
+        // Setup listeners
+        function setupListeners() {
+            // Listener for the form submission to calculate score
+            document.getElementById('eligibility-form').addEventListener('submit', handleEligibilityCheck);
+            
+            // Re-enable send button if input field changes
+            chatInput.addEventListener('input', () => {
+                sendButton.disabled = chatInput.value.trim() === '';
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCards();
+            setupListeners();
+            renderIcons(); // Initial rendering of all static icons
+            
+            // Close modal when clicking outside (on the backdrop)
+            document.getElementById('path-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'path-modal') {
+                    closeModal();
+                }
+            });
+            
+            // Close suggestion box if user clicks anywhere else
+            document.addEventListener('click', (e) => {
+                const chatContainer = document.getElementById('ai-chat-container');
+                const toggleButton = document.getElementById('suggestion-toggle-button');
+
+                // Check if the click is outside the chat container AND the toggle button
+                if (!chatContainer.contains(e.target) && !toggleButton.contains(e.target)) {
+                    querySuggestionsBox.classList.add('hidden');
+                }
+            }, true); // Use capture phase to ensure it runs before click handlers inside the box
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Stop - Aptitude & Interest Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Global Styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { 
+        background:#EFF6FF;
+        color:#111827; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Quiz Container */
+    .quiz-container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 800px;
+        position: relative;
+    }
+    .quiz-container h1 {
+        font-size: 2rem;
+        color: #1E3A8A;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /* Progress Bar */
+    .progress-bar-container {
+        width: 100%;
+        background-color: #E5E7EB;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+    .progress-bar {
+        height: 10px;
+        background-color: #FBBF24; /* Yellow accent */
+        border-radius: 10px;
+        transition: width 0.5s ease-in-out;
+    }
+
+    /* Quiz Steps (Multi-Step Form) */
+    .quiz-step {
+        display: none; /* Hidden by default */
+    }
+    .quiz-step.active {
+        display: block;
+    }
+    .step-header {
+        font-size: 1.5rem;
+        color: #3B82F6;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #E0F2FE;
+        padding-bottom: 5px;
+    }
+    .question-card {
+        background: #F9FAFB;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    .question-card p {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1F2937;
+    }
+    
+    /* Option Styling (Radio buttons/Likert Scale) */
+    .options-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .options-group label {
+        flex: 1;
+        min-width: 140px; /* Adjusted for better scale fit */
+        padding: 10px 15px;
+        border: 1px solid #D1D5DB;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+    .options-group input[type="radio"] {
+        display: none;
+    }
+    .options-group input[type="radio"]:checked + label {
+        background-color: #3B82F6;
+        color: white;
+        border-color: #2563EB;
+        font-weight: 600;
+    }
+
+    /* Navigation Buttons */
+    .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+    }
+    .navigation-buttons button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    #prevBtn {
+        background: #D1D5DB;
+        color: #4B5563;
+    }
+    #prevBtn:hover {
+        background: #9CA3AF;
+    }
+    #nextBtn, #submitBtn {
+        background: #3B82F6;
+        color: white;
+    }
+    #nextBtn:hover, #submitBtn:hover {
+        background: #2563EB;
+    }
+    
+    /* Utility */
+    .hidden {
+        display: none !important;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Personalized Guidance Assessment</h1>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+    </div>
+
+    <form id="aptitudeForm" action="dashboard.html" method="GET">
+        
+        <div class="quiz-step active" data-step="1">
+            <h2 class="step-header">Step 1 of 3: Aptitude & Reasoning</h2>
+            <p style="margin-bottom: 20px; color: #6B7280;">Answer these problems to test your natural logic and quantitative skills.</p>
+
+            <div class="question-card">
+                <p>1. **Analogy:** If `Flower` is to `Petal`, then `Book` is to...?</p>
+                <div class="options-group">
+                    <input type="radio" id="q1a" name="q1" value="library" required><label for="q1a">Library</label>
+                    <input type="radio" id="q1b" name="q1" value="page"><label for="q1b">Page</label>
+                    <input type="radio" id="q1c" name="q1" value="author"><label for="q1c">Author</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>2. **Sequence:** Find the missing number: 2, 4, 8, 16, **?**, 64</p>
+                <div class="options-group">
+                    <input type="radio" id="q2a" name="q2" value="24" required><label for="q2a">24</label>
+                    <input type="radio" id="q2b" name="q2" value="30"><label for="q2b">30</label>
+                    <input type="radio" id="q2c" name="q2" value="32"><label for="q2c">32</label>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <p>3. **Deduction:** All pens are red. This object is blue. Therefore, this object is not a...?</p>
+                <div class="options-group">
+                    <input type="radio" id="q3a" name="q3" value="pen" required><label for="q3a">Pen</label>
+                    <input type="radio" id="q3b" name="q3" value="blue_object"><label for="q3b">Blue object</label>
+                    <input type="radio" id="q3c" name="q3" value="red_object"><label for="q3c">Red object</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>4. **Calculation:** If an item costs ₹500 and is sold at a 20% discount, what is the selling price?</p>
+                <div class="options-group">
+                    <input type="radio" id="q4a" name="q4" value="450" required><label for="q4a">₹450</label>
+                    <input type="radio" id="q4b" name="q4" value="400"><label for="q4b">₹400</label>
+                    <input type="radio" id="q4c" name="q4" value="380"><label for="q4c">₹380</label>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quiz-step" data-step="2">
+            <h2 class="step-header">Step 2 of 3: Career Interests</h2>
+            <p style="margin-bottom: 20px; color: #6B7280;">Indicate how much you agree with the following statements about activities you enjoy.</p>
+
+            <div class="question-card">
+                <p>5. I enjoy spending time researching and finding solutions to complex, abstract problems (e.g., science, math theory).</p>
+                <div class="options-group">
+                    <input type="radio" id="q5a" name="q5" value="1" required><label for="q5a">Strongly Disagree</label>
+                    <input type="radio" id="q5b" name="q5" value="2"><label for="q5b">Disagree</label>
+                    <input type="radio" id="q5c" name="q5" value="3"><label for="q5c">Neutral</label>
+                    <input type="radio" id="q5d" name="q5" value="4"><label for="q5d">Agree</label>
+                    <input type="radio" id="q5e" name="q5" value="5"><label for="q5e">Strongly Agree</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>6. I find pleasure in creating things, like writing stories, designing graphics, or playing musical instruments.</p>
+                <div class="options-group">
+                    <input type="radio" id="q6a" name="q6" value="1" required><label for="q6a">Strongly Disagree</label>
+                    <input type="radio" id="q6b" name="q6" value="2"><label for="q6b">Disagree</label>
+                    <input type="radio" id="q6c" name="q6" value="3"><label for="q6c">Neutral</label>
+                    <input type="radio" id="q6d" name="q6" value="4"><label for="q6d">Agree</label>
+                    <input type="radio" id="q6e" name="q6" value="5"><label for="q6e">Strongly Agree</label>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <p>7. I prefer activities that involve teaching, helping, or counseling people with their problems.</p>
+                <div class="options-group">
+                    <input type="radio" id="q7a" name="q7" value="1" required><label for="q7a">Strongly Disagree</label>
+                    <input type="radio" id="q7b" name="q7" value="2"><label for="q7b">Disagree</label>
+                    <input type="radio" id="q7c" name="q7" value="3"><label for="q7c">Neutral</label>
+                    <input type="radio" id="q7d" name="q7" value="4"><label for="q7d">Agree</label>
+                    <input type="radio" id="q7e" name="q7" value="5"><label for="q7e">Strongly Agree</label>
+                </div>
+            </div>
+
+             <div class="question-card">
+                <p>8. I enjoy activities that involve persuading others or leading a project to achieve a goal (e.g., selling, managing).</p>
+                <div class="options-group">
+                    <input type="radio" id="q8a" name="q8" value="1" required><label for="q8a">Strongly Disagree</label>
+                    <input type="radio" id="q8b" name="q8" value="2"><label for="q8b">Disagree</label>
+                    <input type="radio" id="q8c" name="q8" value="3"><label for="q8c">Neutral</label>
+                    <input type="radio" id="q8d" name="q8" value="4"><label for="q8d">Agree</label>
+                    <input type="radio" id="q8e" name="q8" value="5"><label for="q8e">Strongly Agree</label>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="quiz-step" data-step="3">
+            <h2 class="step-header">Step 3 of 3: Personality & Work Style</h2>
+            <p style="margin-bottom: 20px; color: #6B7280;">Choose the statement that best describes your natural preference.</p>
+
+            <div class="question-card">
+                <p>9. When learning a new complex skill, I prefer to...</p>
+                <div class="options-group">
+                    <input type="radio" id="q9a" name="q9" value="alone" required><label for="q9a">Work alone to concentrate deeply.</label>
+                    <input type="radio" id="q9b" name="q9" value="team"><label for="q9b">Discuss and collaborate with a small group.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>10. When starting a major project, I usually...</p>
+                <div class="options-group">
+                    <input type="radio" id="q10a" name="q10" value="plan" required><label for="q10a">Create a detailed schedule and step-by-step plan.</label>
+                    <input type="radio" id="q10b" name="q10" value="act"><label for="q10b">Start working immediately and adjust the plan as I go.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>11. I feel most comfortable when...</p>
+                <div class="options-group">
+                    <input type="radio" id="q11a" name="q11" value="routine" required><label for="q11a">I have a clear routine and know what to expect daily.</label>
+                    <input type="radio" id="q11b" name="q11" value="new_things"><label for="q11b">I am faced with new and unexpected challenges.</label>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <p>12. I prefer tasks that allow me to...</p>
+                <div class="options-group">
+                    <input type="radio" id="q12a" name="q12" value="quick" required><label for="q12a">Work quickly and get immediate results.</label>
+                    <input type="radio" id="q12b" name="q12" value="careful"><label for="q12b">Work slowly and carefully to avoid any errors.</label>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="navigation-buttons">
+            <button type="button" id="prevBtn" class="hidden">Previous</button>
+            <button type="button" id="nextBtn">Next Step</button>
+            <button type="submit" id="submitBtn" class="hidden">Get My Roadmap</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let currentStep = 1;
+    const totalSteps = 3;
+    const form = document.getElementById('aptitudeForm');
+    const steps = document.querySelectorAll('.quiz-step');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateProgressBar() {
+        // Calculate progress based on steps
+        const progress = (currentStep / totalSteps) * 100;
+        progressBar.style.width = `${progress}%`;
+    }
+
+    function showStep(stepIndex) {
+        steps.forEach((step, index) => {
+            step.classList.remove('active');
+            if (index + 1 === stepIndex) {
+                step.classList.add('active');
+            }
+        });
+        
+        // Update button visibility
+        prevBtn.classList.toggle('hidden', currentStep === 1);
+        nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+        submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+        
+        // Update button text on last step
+        if (currentStep === totalSteps) {
+             nextBtn.textContent = 'Finish Quiz';
+        } else {
+             nextBtn.textContent = 'Next Step';
+        }
+
+        updateProgressBar();
+    }
+
+    function checkStepValidity(stepIndex) {
+        // Check if all radio buttons in the current step are answered
+        const currentStepElement = document.querySelector(`.quiz-step[data-step="${stepIndex}"]`);
+        const questionCards = currentStepElement.querySelectorAll('.question-card');
+        let isValid = true;
+
+        questionCards.forEach(card => {
+            const radioButtons = card.querySelectorAll('input[type="radio"]');
+            const questionName = radioButtons.length > 0 ? radioButtons[0].name : null;
+            
+            if (questionName) {
+                const isAnswered = document.querySelector(`input[name="${questionName}"]:checked`);
+                if (!isAnswered) {
+                    isValid = false;
+                    // Optional: highlight the card to show it's unanswered
+                }
+            }
+        });
+
+        if (!isValid) {
+            alert("Please answer all questions in this section before proceeding.");
+        }
+        return isValid;
+    }
+
+    // Event listeners for navigation
+    nextBtn.addEventListener('click', () => {
+        if (checkStepValidity(currentStep)) {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+
+    // Initialize the quiz
+    showStep(currentStep);
+</script>
+
+</body>
+</html>

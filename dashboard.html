@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Stop - Personalized Career Roadmap Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+    /* Global Styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { 
+        background:#F3F4F6; /* Light gray background */
+        color:#111827; 
+        padding: 20px;
+    }
+
+    /* Header & Navigation */
+    .header {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 15px 40px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        position: sticky; top: 0; z-index: 1000; margin-bottom: 30px;
+        border-radius: 10px;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #1E3A8A; text-decoration: none; }
+    .logo img { height: 30px; margin-right: 10px; vertical-align: middle; }
+    .nav-links a { text-decoration: none; color: #374151; margin-left: 20px; transition: color 0.3s; }
+    .nav-links a:hover { color: #3B82F6; }
+
+    /* Dashboard Layout */
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .welcome-banner {
+        background: #1E3A8A; /* Dark Blue */
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .welcome-banner h1 {
+        font-size: 2.5rem;
+        color: #FBBF24; /* Yellow Accent */
+        margin-bottom: 5px;
+    }
+    .welcome-banner p {
+        font-size: 1.1rem;
+        color: #D1D5DB;
+    }
+
+    /* Main Grid for Features */
+    .main-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr; /* Main Content | Sidebar */
+        gap: 30px;
+    }
+    .content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    /* Feature Card Styles */
+    .feature-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .feature-card h2 {
+        font-size: 1.8rem;
+        color: #3B82F6; /* Blue Accent */
+        margin-bottom: 15px;
+        border-bottom: 2px solid #FBBF24; /* Yellow underline */
+        padding-bottom: 5px;
+    }
+    
+    /* Specific Feature Styling */
+    /* 1. Recommended Stream */
+    .recommendation-pill {
+        display: inline-block;
+        background: #10B981; /* Green for success/recommendation */
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-top: 10px;
+    }
+
+    /* 2. College Directory */
+    .college-list {
+        list-style: none;
+        padding: 0;
+    }
+    .college-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #E5E7EB;
+    }
+    .college-item:last-child { border-bottom: none; }
+    .college-item strong { color: #1E3A8A; }
+
+    /* 3. Timeline Tracker (Sidebar) */
+    .timeline-item {
+        padding: 10px;
+        border-left: 3px solid #FBBF24;
+        margin-bottom: 15px;
+        background: #FFFBEB; /* Light yellow background */
+        border-radius: 4px;
+    }
+    .timeline-item h3 {
+        font-size: 1.1rem;
+        color: #1E3A8A;
+        margin-bottom: 3px;
+    }
+    .timeline-item p {
+        font-size: 0.9rem;
+        color: #4B5563;
+    }
+
+    /* 4. Study Materials (Sidebar) */
+    .material-link {
+        display: block;
+        padding: 10px;
+        margin-bottom: 8px;
+        background: #E0F2FE; /* Very light blue */
+        border-radius: 5px;
+        text-decoration: none;
+        color: #1E3A8A;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+    .material-link:hover {
+        background: #BFDBFE;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+        .main-grid {
+            grid-template-columns: 1fr;
+        }
+        .header {
+            padding: 15px 20px;
+        }
+        .welcome-banner h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="One Stop Logo"> 
+        One Stop Dashboard
+    </a>
+    <nav class="nav-links">
+        <a href="#college">Colleges</a>
+        <a href="#roadmap">Career Roadmap</a>
+        <a href="#timeline">Timeline</a>
+        <a href="login.html" style="color: #FF6347;">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard-container">
+    
+    <div class="welcome-banner">
+        <h1>Hello, [User Full Name]! 👋</h1>
+        <p>Your Personalized Roadmap to Success is ready, based on your profile and Aptitude Assessment.</p>
+    </div>
+
+    <div class="main-grid">
+        
+        <div class="content-area">
+            
+            <div id="recommendation" class="feature-card">
+                <h2>Your Personalized Stream Recommendation</h2>
+                <p style="font-size: 1.1rem; color: #4B5563;">Based on your high **Logical Reasoning** and **Investigative Interest** scores, we recommend a path that focuses on problem-solving and technical application.</p>
+                
+                <div style="margin-top: 20px;">
+                    <span class="recommendation-pill">Recommended Stream: **Science (PCM)**</span>
+                </div>
+                
+                <h3 style="margin-top: 25px; font-size: 1.3rem; color: #1E3A8A;">Top Recommended Degree Course:</h3>
+                <p style="font-size: 1.1rem; font-weight: 600; color: #374151;"><i class="fas fa-graduation-cap" style="margin-right: 8px; color: #FBBF24;"></i>Bachelor of Science (B.Sc.) in Computer Science</p>
+            </div>
+            
+            <div id="roadmap" class="feature-card">
+                <h2>Career Path Mapping for B.Sc. (Computer Science)</h2>
+                <p style="color: #6B7280;">See exactly where your recommended degree can take you (Long-Term Outcomes).</p>
+                
+                <h3 style="margin-top: 20px; color: #10B981;"><i class="fas fa-briefcase"></i> Job Sectors & Roles</h3>
+                <ul class="college-list">
+                    <li class="college-item"><strong>Private Sector:</strong> Software Developer, Data Analyst, IT Support Specialist.</li>
+                    <li class="college-item"><strong>Government Exams:</strong> Relevant for SSC CGL (IT posts), Bank PO (IT Officer), and state-level Technical Assistant roles.</li>
+                    <li class="college-item"><strong>Entrepreneurship:</strong> Starting a local web design or technical support service.</li>
+                </ul>
+
+                <h3 style="margin-top: 20px; color: #3B82F6;"><i class="fas fa-book-open"></i> Higher Education Opportunities</h3>
+                <ul class="college-list">
+                    <li class="college-item">Master of Computer Applications (MCA)</li>
+                    <li class="college-item">Master of Science (M.Sc.) in Data Science or IT</li>
+                    <li class="college-item">MBA in Information Systems</li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <div class="sidebar">
+            
+            <div id="college" class="feature-card">
+                <h2><i class="fas fa-map-marker-alt" style="color: #EAB308;"></i> Local Colleges near [User District]</h2>
+                <p style="color: #6B7280; margin-bottom: 15px;">**Only Government Degree Colleges** offering your recommended courses.</p>
+                
+                <div class="college-list">
+                    <div class="college-item">
+                        <strong>Govt. Degree College A</strong>
+                        <p>B.Sc. CS Available | Eligibility: 60% Cutoff</p>
+                    </div>
+                    <div class="college-item">
+                        <strong>Govt. Degree College B</strong>
+                        <p>MCA, B.Sc. IT | Hostel Available | Eligibility: 55%</p>
+                    </div>
+                    <div class="college-item">
+                        <strong>Mahila Govt. College</strong>
+                        <p>B.A. programs, B.Com. | Distance: 5km</p>
+                    </div>
+                    <div class="college-item">
+                        <a href="#" style="font-size: 0.95rem; color: #3B82F6;">View All 12 Colleges in [District]...</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="timeline" class="feature-card">
+                <h2><i class="fas fa-calendar-alt" style="color: #3B82F6;"></i> Critical Timeline Tracker</h2>
+                <p style="color: #6B7280; margin-bottom: 15px;">Upcoming deadlines for your selected stream/district.</p>
+                
+                <div class="timeline-item">
+                    <h3>Admission: Govt. College B</h3>
+                    <p>Last Date for Application: **Oct 15th**</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Scholarship: State Merit</h3>
+                    <p>Application Window Closes: Nov 5th</p>
+                </div>
+                
+                <h2 style="margin-top: 25px; font-size: 1.5rem;"><i class="fas fa-book"></i> Tailored Study Materials</h2>
+                <a href="#" class="material-link">Free E-Book: Introduction to Programming</a>
+                <a href="#" class="material-link">Skill Course: Basics of Data Entry (Certification)</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptitude Results Visualization</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Reusing core project styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { 
+        background:#F3F4F6; 
+        color:#111827; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px;
+    }
+    .chart-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 650px;
+        text-align: center;
+    }
+    .chart-card h2 {
+        font-size: 1.8rem;
+        color: #1E3A8A; 
+        margin-bottom: 5px;
+    }
+    .chart-card p {
+        color: #6B7280;
+        margin-bottom: 25px;
+    }
+
+    /* Radar Chart Placeholder Styles */
+    #radar-chart-container {
+        position: relative;
+        height: 450px;
+        width: 100%;
+        background: #FAFAFA; /* Light background for the chart area */
+        border-radius: 8px;
+        border: 1px solid #E5E7EB;
+        overflow: hidden;
+    }
+    .chart-overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        color: #3B82F6;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.8);
+        border: 3px dashed #3B82F6;
+        padding: 20px;
+    }
+    .chart-key {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        font-size: 0.9rem;
+    }
+    .key-item {
+        display: flex;
+        align-items: center;
+    }
+    .key-color {
+        width: 15px;
+        height: 15px;
+        border-radius: 3px;
+        margin-right: 8px;
+    }
+    .key-primary { background-color: #3B82F6; }
+    .key-secondary { background-color: #FBBF24; }
+</style>
+</head>
+<body>
+
+<div class="chart-card">
+    <h2>Your AI Assessment Profile (Spider Chart)</h2>
+    <p>A visual summary of your Aptitude, Interests, and Personality scores (Max Score = 100).</p>
+
+    <div id="radar-chart-container">
+        <div class="chart-overlay">
+            
+            <p>RADAR CHART SIMULATION (Requires Chart.js or D3.js)<br><br>This visual clearly maps your **Strengths** (e.g., Logical Aptitude) against your **Interests** (e.g., Artistic Interest), instantly highlighting the **Clarity Gap** for the user.</p>
+        </div>
+    </div>
+
+    <div class="chart-key">
+        <div class="key-item">
+            <span class="key-color key-primary"></span>
+            <span>Aptitude & Personality Scores</span>
+        </div>
+        <div class="key-item">
+            <span class="key-color key-secondary"></span>
+            <span>Interest Level Scores</span>
+        </div>
+    </div>
+    
+    <h3 style="margin-top: 30px; color: #1E3A8A; font-size: 1.5rem;">Key Takeaway:</h3>
+    <p style="font-weight: 600; color: #DC2626;">Your highest score is **Spatial Reasoning (92)**, but your current interest is focused on **History**. We recommend balancing these with a course like **Architecture**.</p>
+
+</div>
+
+<script>
+    // --- SIMULATION OF CHART DATA ---
+    const assessmentData = {
+        aptitude: {
+            "Logical Reasoning": 85,
+            "Numerical Ability": 65,
+            "Spatial Reasoning": 92,
+        },
+        interest: {
+            "Investigative (Science/Research)": 78,
+            "Artistic (Design/Creative)": 55,
+            "Conventional (Finance/Admin)": 60,
+        },
+        personality: {
+            "Extroversion": 70,
+            "Conscientiousness": 88
+        }
+    };
+
+    console.log("Simulated Aptitude Data ready for chart rendering:", assessmentData);
+    
+    // In a production environment, this data would be passed to a library like Chart.js 
+    // to generate a dynamic canvas chart.
+    // Example: new Chart(document.getElementById('myChart'), { type: 'radar', data: chartConfig });
+
+    // Optional: Inject a message into the dashboard to link back to this detailed chart.
+    // This script would typically be loaded *within* dashboard.html to affect it.
+</script>
+
+</body>
+</html>

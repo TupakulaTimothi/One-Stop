@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Stop - Login to Your Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Global Styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { 
+        background:#EFF6FF; /* Light blue background */
+        color:#111827; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    /* Utility Button (Blue for Primary Action) */
+    .btn-primary { 
+        background:#3B82F6; color:white; font-weight:600; font-size:1.1rem; 
+        padding:12px 30px; border:none; border-radius:30px; cursor:pointer; 
+        transition:0.3s ease, transform 0.3s ease; 
+        text-decoration: none; display: block; width: 100%; text-align: center;
+        margin-top: 20px;
+    }
+    .btn-primary:hover { transform:scale(1.03); background:#2563EB; }
+    
+    /* Login Form Container */
+    .login-container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+    .login-container h1 {
+        font-size: 2rem;
+        color: #1E3A8A;
+        margin-bottom: 5px;
+    }
+    .login-container p {
+        color: #4B5563;
+        margin-bottom: 30px;
+        font-size: 1rem;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #1E3A8A;
+        font-size: 0.95rem;
+    }
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #D1D5DB;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus {
+        border-color: #3B82F6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        outline: none;
+    }
+
+    /* Logo/Header Styling */
+    .logo { 
+        font-size: 1.5rem; font-weight: 700; color: #1E3A8A; 
+        display: flex; align-items: center; text-decoration: none;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+    .logo img { height: 35px; margin-right: 10px; vertical-align: middle; }
+    
+    /* Footer link */
+    .secondary-link {
+        margin-top: 15px;
+        display: block;
+        font-size: 0.95rem;
+        color: #3B82F6;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .secondary-link:hover {
+        text-decoration: underline;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="One Stop Logo"> 
+        One Stop
+    </a>
+
+    <h1>Welcome Back!</h1>
+    <p>Sign in to access your personalized roadmap and tracker.</p>
+    
+    <form action="dashboard.html" method="POST">
+        
+        <div class="form-group">
+            <label for="username">Email Address or Phone Number</label>
+            <input type="text" id="username" name="username" placeholder="Enter your email or phone" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        
+        <button type="submit" class="btn-primary">
+            Log In and Continue
+        </button>
+        
+    </form>
+    
+    <a href="registration.html" class="secondary-link">Don't have an account? Register Now.</a>
+    <a href="index.html" class="secondary-link" style="color: #6B7280;">← Go back to the homepage</a>
+</div>
+
+</body>
+</html>

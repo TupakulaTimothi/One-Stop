@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Stop - Create Your Personalized Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Global Styles */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { 
+        background:#EFF6FF; /* Light blue background */
+        color:#111827; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    /* Utility Button (Blue for Primary Action) */
+    .btn-primary { 
+        background:#3B82F6; color:white; font-weight:600; font-size:1.1rem; 
+        padding:12px 30px; border:none; border-radius:30px; cursor:pointer; 
+        transition:0.3s ease, transform 0.3s ease; 
+        text-decoration: none; display: block; width: 100%; text-align: center;
+        margin-top: 30px;
+    }
+    .btn-primary:hover { transform:scale(1.03); background:#2563EB; }
+    
+    /* Form Container */
+    .reg-container {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 750px; 
+    }
+    .reg-container h1 {
+        font-size: 2rem;
+        color: #1E3A8A;
+        margin-bottom: 5px;
+    }
+    .reg-container p {
+        color: #4B5563;
+        margin-bottom: 30px;
+        font-size: 1rem;
+    }
+
+    /* Form Layout */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Default 3 columns */
+        gap: 20px;
+    }
+    @media (max-width: 700px) {
+        .form-grid {
+            grid-template-columns: 1fr; /* Single column on smaller screens */
+        }
+    }
+    
+    .form-group {
+        text-align: left;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #1E3A8A;
+        font-size: 0.9rem;
+    }
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #D1D5DB;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        box-sizing: border-box;
+    }
+    .form-group input:focus, .form-group select:focus {
+        border-color: #3B82F6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        outline: none;
+    }
+    
+    /* Section Headings */
+    .section-header {
+        grid-column: 1 / -1; /* Spans across all columns */
+        border-bottom: 2px solid #FBBF24; /* Yellow accent line */
+        padding-bottom: 5px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: #1E3A8A;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    /* Checkbox/Radio Styling for Interests */
+    .interest-options {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+    }
+    .interest-options label {
+        display: inline-block;
+        padding: 8px 15px;
+        border: 1px solid #D1D5DB;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+        font-size: 0.9rem;
+        color: #4B5563;
+        font-weight: 400;
+    }
+    .interest-options input[type="checkbox"]:checked + label {
+        background-color: #E0F2FE; /* Light blue background */
+        border-color: #3B82F6;
+        color: #1E3A8A;
+        font-weight: 600;
+    }
+    .interest-options input[type="checkbox"] {
+        display: none;
+    }
+
+    /* Footer link */
+    .back-link {
+        margin-top: 25px;
+        display: block;
+        font-size: 0.9rem;
+        color: #6B7280;
+        text-align: center;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .back-link:hover {
+        color: #3B82F6;
+    }
+
+    /* Style for the dynamically added 'Other Stream' input */
+    #otherStreamGroup {
+        display: none; /* Hidden by default */
+        grid-column: span 1 / auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="reg-container">
+    
+    <div style="text-align: center;">
+        <a href="index.html" class="logo" style="display: inline-flex;">
+            <img src="logo.png" alt="One Stop Logo" style="height: 35px; margin-right: 10px; vertical-align: middle;"> 
+            One Stop
+        </a>
+    </div>
+
+    <h1>Create Your Personalized Profile</h1>
+    <p>We need these details to ensure your guidance, college options, and career paths are **perfectly localized and tailored**.</p>
+    
+    <form action="quiz_start.html" method="POST">
+        <div class="form-grid">
+
+            <h2 class="section-header">1. Personal & Contact Details (Identity)</h2>
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address (For Login)</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Contact Number (For SMS/WhatsApp Alerts)</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., 9876543210" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Create Secure Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            
+            <h2 class="section-header">2. Academic Status & Location (Context)</h2>
+
+            <div class="form-group">
+                <label for="current_class">What Class Are You In?</label>
+                <select id="current_class" name="current_class" required>
+                    <option value="" disabled selected>Select Status</option>
+                    <option value="10_seeking">Passed Class 10 (Seeking Stream Guidance)</option>
+                    <option value="12_seeking">Passed Class 12 (Seeking Course Guidance)</option>
+                    <option value="10">Currently in Class 10</option>
+                    <option value="12">Currently in Class 12</option>
+                    <option value="graduate">Already Graduated (Seeking Higher Study/Job Guidance)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="district">Current District (Crucial for Local College Directory)</label>
+                <input type="text" id="district" name="district" placeholder="e.g., Jaipur, Anantapur" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="stream">Current/Targeted Stream (If applicable)</label>
+                <select id="stream" name="stream">
+                    <option value="" disabled selected>Select Stream (Optional)</option>
+                    <option value="science">Science</option>
+                    <option value="commerce">Commerce</option>
+                    <option value="arts">Arts/Humanities</option>
+                    <option value="vocational">Vocational</option>
+                    <option value="other">Other (Specify Below)</option>
+                    <option value="none">Undecided</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="otherStreamGroup">
+                <label for="other_stream_text">Specify Your Stream</label>
+                <input type="text" id="other_stream_text" name="other_stream_text" placeholder="e.g., Diploma in Engineering">
+            </div>
+
+            <div class="form-group">
+                <label for="gpa">Last Exam Percentage / GPA (Optional)</label>
+                <input type="number" id="gpa" name="gpa" placeholder="e.g., 85" min="0" max="100">
+            </div>
+
+            <h2 class="section-header">3. Preliminary Interests (Calibration for AI)</h2>
+            
+            <div class="form-group" style="grid-column: span 2 / auto;">
+                <label>Top 3 Subject Areas You Enjoy (Select up to 3)</label>
+                <div class="interest-options">
+                    <input type="checkbox" id="math" name="interest[]" value="mathematics"><label for="math">Mathematics</label>
+                    <input type="checkbox" id="sci" name="interest[]" value="science"><label for="sci">Science</label>
+                    <input type="checkbox" id="history" name="interest[]" value="history"><label for="history">History / Civics</label>
+                    <input type="checkbox" id="lang" name="interest[]" value="languages"><label for="lang">Languages / Literature</label>
+                    <input type="checkbox" id="acc" name="interest[]" value="accounting"><label for="acc">Accounting / Finance</label>
+                    <input type="checkbox" id="art" name="interest[]" value="art"><label for="art">Arts / Design</label>
+                    <input type="checkbox" id="comp" name="interest[]" value="computers"><label for="comp">Computer Applications</label>
+                </div>
+            </div>
+            
+            <div class="form-group" style="grid-column: span 1 / auto;">
+                <label for="goal">Long-Term Career Goal?</label>
+                <select id="goal" name="goal" required>
+                    <option value="" disabled selected>Select Primary Goal</option>
+                    <option value="govt">Government Job (e.g., UPSC, Banking)</option>
+                    <option value="higher">Higher Education (e.g., M.A., Ph.D.)</option>
+                    <option value="private">Private Sector Job</option>
+                    <option value="entrepreneur">Entrepreneurship / Own Business</option>
+                    <option value="undecided">Not Sure Yet</option>
+                </select>
+            </div>
+            
+
+        </div> <button type="submit" class="btn-primary">
+            Submit Profile & Start Personalized Guidance →
+        </button>
+        
+    </form>
+    
+    <a href="login.html" class="back-link">Already have an account? Login here.</a>
+</div>
+
+<script>
+    // 1. Logic to limit subject interest selection to 3
+    document.addEventListener('DOMContentLoaded', () => {
+        const interestCheckboxes = document.querySelectorAll('input[name="interest[]"]');
+        const max = 3;
+        
+        interestCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                let checkedCount = 0;
+                interestCheckboxes.forEach(c => {
+                    if (c.checked) checkedCount++;
+                });
+
+                if (checkedCount > max) {
+                    this.checked = false;
+                    alert('You can only select a maximum of 3 subject areas.');
+                }
+            });
+        });
+
+        // 2. Logic for dynamic 'Other Stream' input box
+        const streamSelect = document.getElementById('stream');
+        const otherStreamGroup = document.getElementById('otherStreamGroup');
+        const otherStreamInput = document.getElementById('other_stream_text');
+
+        streamSelect.addEventListener('change', function() {
+            if (this.value === 'other') {
+                otherStreamGroup.style.display = 'block';
+                otherStreamInput.setAttribute('required', 'required');
+            } else {
+                otherStreamGroup.style.display = 'none';
+                otherStreamInput.removeAttribute('required');
+                otherStreamInput.value = ''; // Clear value when hidden
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
